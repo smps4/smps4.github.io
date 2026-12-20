@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" manifest="sm.appcache">
+<html lang="ar" dir="rtl" manifest="g2all/wobkot.manifest">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
@@ -79,6 +79,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#04060a;overflow:
   var netEl = document.getElementById('net');
   var appCache = window.applicationCache;
   var busy = false;
+  var cacheReady = false;
 
   function setStatus(text, cls){
     statusEl.textContent = text;
@@ -105,42 +106,76 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#04060a;overflow:
   window.addEventListener('online', updateNet, false);
   window.addEventListener('offline', updateNet, false);
 
+  function isCacheActuallyReady(){
+    if(!appCache) return false;
+    return (appCache.status === appCache.IDLE) || (appCache.status === appCache.UPDATEREADY);
+  }
+
   if(appCache){
-    appCache.addEventListener('checking', function(){ setStatus('جارٍ فحص التخزين المؤقت...', ''); }, false);
-    appCache.addEventListener('downloading', function(){ setStatus('جارٍ حفظ واجهة SM للتخزين المؤقت...', ''); }, false);
+    appCache.addEventListener('checking', function(){
+      cacheReady = false;
+      setStatus('جارٍ فحص التخزين المؤقت...', '');
+    }, false);
+
+    appCache.addEventListener('downloading', function(){
+      cacheReady = false;
+      setStatus('جارٍ تحميل ملفات الهاك للتخزين المؤقت...', '');
+    }, false);
+
     appCache.addEventListener('progress', function(e){
-      var p = 50;
+      var p = 35;
       if(e && e.lengthComputable && e.total > 0) p = Math.round((e.loaded / e.total) * 100);
-      setStatus('جارٍ حفظ الواجهة... ' + p + '%', '');
+      setStatus('جارٍ حفظ ملفات الهاك... ' + p + '%', '');
     }, false);
+
     appCache.addEventListener('cached', function(){
-      setStatus('DONE ✓ — الواجهة محفوظة أوفلاين', 'done');
-      setTimeout(function(){ statusEl.className = ''; }, 3500);
+      cacheReady = true;
+      setStatus('DONE ✓ — التخزين المؤقت جاهز. أغلق المتصفح وأعد فتحه ثم اضغط تفعيل GOLDHEN', 'done');
+      setTimeout(function(){ statusEl.className = ''; }, 5000);
     }, false);
+
     appCache.addEventListener('updateready', function(){
       try{ appCache.swapCache(); }catch(x){}
-      setStatus('DONE ✓ — تم تحديث الكاش', 'done');
+      cacheReady = true;
+      setStatus('DONE ✓ — تم تحديث الكاش، اضغط تفعيل GOLDHEN', 'done');
+      setTimeout(function(){ statusEl.className = ''; }, 4000);
+    }, false);
+
+    appCache.addEventListener('noupdate', function(){
+      cacheReady = true;
+      setStatus('DONE ✓ — الكاش جاهز ومحدث مسبقاً', 'done');
       setTimeout(function(){ statusEl.className = ''; }, 3000);
     }, false);
-    appCache.addEventListener('noupdate', function(){
-      statusEl.className = '';
-    }, false);
+
     appCache.addEventListener('error', function(){
-      if(navigator.onLine) setStatus('تنبيه: الكاش لم يكتمل، أعد المحاولة', 'err');
+      cacheReady = false;
+      if(navigator.onLine) setStatus('تنبيه: الكاش لم يكتمل، تأكد من الإنترنت وأعد فتح الصفحة', 'err');
     }, false);
-    try{ appCache.update(); }catch(x){}
+
+    if(!navigator.onLine && isCacheActuallyReady()){
+      cacheReady = true;
+      setStatus('جاهز أوفلاين ✓ — اضغط تفعيل GOLDHEN', 'done');
+    }
   }
 
   hotspot.onclick = function(){
     if(busy) return;
-    busy = true;
+
     if(!navigator.onLine){
+      busy = true;
       setStatus('PLEASE WAIT — جارٍ فتح المحرك أوفلاين...', '');
       setTimeout(function(){
         window.location.href = 'g2all/index.html';
       }, 500);
       return;
     }
+
+    if(!isCacheActuallyReady()){
+      setStatus('انتظر قليلاً... التخزين المؤقت لسه يكتمل، لا تضغط قبل ظهور DONE ✓', 'err');
+      return;
+    }
+
+    busy = true;
     setStatus('جارٍ فتح GoldHEN Multi FW (9.00 - 14.02)...', '');
     setTimeout(function(){
       window.location.href = 'g2all/index.html';
