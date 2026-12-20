@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# SM PS4 HOST - Unified Cache v2.1 lightweight
+# SM PS4 HOST - Lightweight Cache v2.2
 
 CACHE:
 ../index.html
@@ -9,7 +9,6 @@ style.css
 goldhen_2.4b19.bin
 index.html
 cachewobkot.html
-logo.png
 wobkot/kernel.js
 wobkot/main.js
 wobkot/misc.js
