@@ -1,0 +1,12 @@
+CACHE MANIFEST
+# SM PS4 HOST - Root Cache
+# Sajjad & Moqtada
+# v2.0
+
+CACHE:
+/
+/index.html
+/bg.jpg
+
+NETWORK:
+*
