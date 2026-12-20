@@ -1,10 +1,111 @@
 <!DOCTYPE html>
-<html>
+<html lang="ar" dir="rtl">
 <head>
-<title>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by GamerHack</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>SM PS4 HOST — GoldHEN 9.00 - 14.02</title>
 <link rel="stylesheet" href="style.css">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: #04060a;
+    overflow: hidden;
+    font-family: Arial, Tahoma, sans-serif;
+  }
+  /* إخفاء أي عنصر قديم من واجهة GamerHack */
+  body > h1, body > hr, body > br {
+    display: none !important;
+  }
+  #msgs {
+    display: none !important;
+  }
+  #sm-engine-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 2147483647;
+    background: radial-gradient(circle at 50% 35%, #1b0c10 0%, #07090d 60%, #030406 100%);
+    color: #f0d69a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+  }
+  .sm-card {
+    width: 100%;
+    max-width: 640px;
+    padding: 28px 22px;
+    border-radius: 18px;
+    border: 1px solid rgba(240,214,154,.45);
+    background: rgba(7,9,13,.86);
+    box-shadow: 0 18px 70px #000;
+  }
+  .sm-logo {
+    width: 88px; height: 88px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    border: 3px solid #f0d69a;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 34px; font-weight: bold; color: #f0d69a;
+    background: #10141d;
+    box-shadow: 0 0 26px rgba(229,27,50,.45);
+  }
+  .sm-title {
+    font-size: 36px;
+    font-weight: bold;
+    color: #f0d69a;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+  .sm-sub {
+    font-size: 16px;
+    color: #d8d8e2;
+    margin-bottom: 18px;
+  }
+  .sm-wait {
+    font-size: 28px;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+  }
+  .sm-desc {
+    font-size: 15px;
+    color: #c9c9d4;
+    line-height: 1.8;
+    margin-bottom: 18px;
+    white-space: pre-line;
+  }
+  .sm-bar {
+    width: 90%;
+    height: 14px;
+    margin: 0 auto;
+    background: #151922;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid rgba(240,214,154,.3);
+  }
+  .sm-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #8e6c35, #f0d69a, #e51b32);
+    transition: width .25s linear;
+  }
+  .sm-credit {
+    position: fixed;
+    left: 0; right: 0; bottom: 8px;
+    font-size: 12px;
+    color: #b9a36d;
+    text-align: center;
+  }
+</style>
 </head>
 <body>
+
 <script>
 var uaFull = navigator.userAgent;
 var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
@@ -13,12 +114,31 @@ var fwVersion = isPS4 ? match[1] : "Unknown";
 var fwNum = parseFloat(fwVersion);
 
 function onScriptError() {
-    msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
+    if (typeof msgs !== 'undefined' && msgs) {
+        msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
+    }
+    var el = document.getElementById('sm-desc');
+    if (el) {
+        el.textContent = 'تعذر تحميل ملفات المحرك.\nامسح بيانات المتصفح على PS4 ثم أعد المحاولة.';
+    }
+    var w = document.getElementById('sm-wait');
+    if (w) {
+        w.textContent = 'ERROR';
+        w.style.color = '#ff8a8a';
+    }
 }
 
 if (!isPS4) {
-    document.addEventListener("DOMContentLoaded", () => {
-        msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
+    document.addEventListener("DOMContentLoaded", function() {
+        if (typeof msgs !== 'undefined' && msgs) {
+            msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
+        }
+        var w = document.getElementById('sm-wait');
+        var d = document.getElementById('sm-desc');
+        if (w) w.textContent = 'PS4 ONLY';
+        if (d) {
+            d.textContent = 'هذه الصفحة تعمل فقط على جهاز PS4.\nافتح الرابط من متصفح PS4 للأنظمة من 9.00 إلى 14.02.';
+        }
     });
 } else {
     if (window.applicationCache.status == '0') {
@@ -29,8 +149,14 @@ if (!isPS4) {
         } else if (fwNum >= 9.00 && fwNum <= 14.02) {
             window.location.replace("cachewobkot.html");
         } else {
-            document.addEventListener("DOMContentLoaded", () => {
-                msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
+            document.addEventListener("DOMContentLoaded", function() {
+                if (typeof msgs !== 'undefined' && msgs) {
+                    msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
+                }
+                var w = document.getElementById('sm-wait');
+                var d = document.getElementById('sm-desc');
+                if (w) w.textContent = 'غير مدعوم';
+                if (d) d.textContent = 'نظامك ' + fwVersion + ' غير مدعوم حالياً.';
             });
         }
     } else {
@@ -56,12 +182,60 @@ if (!isPS4) {
     }
 }
 </script>
-<h1>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by GamerHack</h1>
-<hr>
-<br>
-<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Loading GoldHEN v2.4b19... Please Wait</h1>
-<h1 style="margin-top: 43px;">Special Thanks to:<a href="https://twitter.com/_AlAzif" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_AlAzif</a>ChendoChap<a href="https://x.com/Kameleonre_" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Kameleonre_</a>SiSTR0 Abc ...</h1>
+
+<h1 id="msgs">Loading GoldHEN...</h1>
+
+<div id="sm-engine-overlay">
+  <div class="sm-card">
+    <div class="sm-logo">SM</div>
+    <div class="sm-title">SM PS4 HOST</div>
+    <div class="sm-sub">سجاد ومقتدى — GoldHEN 9.00 - 14.02</div>
+    <div class="sm-wait" id="sm-wait">PLEASE WAIT</div>
+    <div class="sm-desc" id="sm-desc">جارٍ تشغيل محرك التفعيل...\nلا تغلق متصفح PS4 ولا تطفئ الإنترنت</div>
+    <div class="sm-bar"><div class="sm-fill" id="sm-fill"></div></div>
+  </div>
+  <div class="sm-credit">المبرمج: مقتدى علي 07740259340 | إشراف: سجاد مهدي 07779866610</div>
+</div>
+
 <script>
+(function(){
+  var pct = 12;
+  var fill = document.getElementById('sm-fill');
+  var desc = document.getElementById('sm-desc');
+  var waitEl = document.getElementById('sm-wait');
+  var timer = setInterval(function(){
+    if (pct < 90) pct += 3;
+    if (fill) fill.style.width = pct + '%';
+    if (desc && isPS4 && window.applicationCache.status != '0') {
+      desc.textContent = 'جارٍ تشغيل محرك التفعيل... ' + pct + '%\nلا تغلق متصفح PS4 ولا تطفئ الإنترنت';
+    }
+  }, 800);
+
+  // مراقبة أي نجاح حقيقي أو رسالة من المحرك
+  function watchState(){
+    var msgText = (typeof msgs !== 'undefined' && msgs) ? (msgs.textContent || '') : '';
+    if (/Unsupported|not Found|Error/i.test(msgText)) {
+      clearInterval(timer);
+      if (waitEl) {
+        waitEl.textContent = 'تنبيه';
+        waitEl.style.color = '#ff8a8a';
+      }
+      if (desc) desc.textContent = msgText;
+      return;
+    }
+    if (/success|done|ready|sent|jailbroken|goldhen.*loaded|exploit.*complete/i.test(msgText)) {
+      clearInterval(timer);
+      if (waitEl) {
+        waitEl.textContent = 'DONE ✓';
+        waitEl.style.color = '#8ef58e';
+      }
+      if (desc) desc.textContent = 'تم التفعيل بنجاح!\nيمكنك الرجوع للشاشة الرئيسية أو إغلاق المتصفح.';
+      if (fill) fill.style.width = '100%';
+    }
+  }
+  setInterval(watchState, 700);
+})();
 </script>
+
 </body>
 </html>
