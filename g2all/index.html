@@ -34,27 +34,105 @@
     text-align: center;
     padding: 20px;
   }
-  #sm-ui h2 {
-    font-size: 30px;
-    margin: 0 0 10px;
-    color: #f0d69a;
-    letter-spacing: 1px;
-  }
-  #sm-ui .sub {
-    font-size: 15px;
-    color: #cccccc;
+
+  /* الدائرة النيون الذهبية */
+  .ring-wrap {
+    position: relative;
+    width: 112px;
+    height: 112px;
     margin-bottom: 18px;
   }
-  #sm-ui .wait {
+  .ring-outer {
+    position: absolute;
+    top: 0; left: 0;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    border: 3px solid rgba(240, 214, 154, 0.18);
+    border-top: 3px solid #f0d69a;
+    border-right: 3px solid #e51b32;
+    box-sizing: border-box;
+    animation: sm-spin 1.4s linear infinite;
+  }
+  .ring-inner {
+    position: absolute;
+    top: 10px; left: 10px;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 229, 255, 0.15);
+    border-bottom: 2px solid #00e5ff;
+    box-sizing: border-box;
+    animation: sm-spin-rev 2.1s linear infinite;
+  }
+  .ring-center {
+    position: absolute;
+    top: 0; left: 0;
+    width: 112px;
+    height: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    font-weight: bold;
+    color: #f0d69a;
+    letter-spacing: 2px;
+  }
+
+  /* خط ليزر أفقي خفيف جداً */
+  .laser-line {
+    width: 210px;
+    height: 2px;
+    background: #e51b32;
+    margin: 0 auto 16px;
+    animation: sm-pulse 1.2s ease-in-out infinite;
+  }
+
+  .sm-title {
     font-size: 26px;
     font-weight: bold;
-    color: #ffffff;
-    margin-bottom: 10px;
+    color: #f0d69a;
+    margin: 0 0 4px;
+    letter-spacing: 1px;
   }
-  #sm-ui .desc {
+  .sm-sub {
     font-size: 14px;
-    color: #bbbbbb;
+    color: #cfd3dc;
+    margin: 0 0 14px;
+  }
+  .sm-wait {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ffffff;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+  .sm-desc {
+    font-size: 14px;
+    color: #bfc4ce;
     line-height: 1.7;
+    min-height: 40px;
+    max-width: 480px;
+  }
+  .sm-credit {
+    position: fixed;
+    left: 0; right: 0; bottom: 10px;
+    font-size: 12px;
+    color: #b9a36d;
+    text-align: center;
+  }
+
+  @keyframes sm-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  @keyframes sm-spin-rev {
+    0% { transform: rotate(360deg); }
+    100% { transform: rotate(0deg); }
+  }
+  @keyframes sm-pulse {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
   }
 </style>
 </head>
@@ -136,10 +214,21 @@ if (!isPS4) {
 <h1 id="msgs">Loading...</h1>
 
 <div id="sm-ui">
-  <h2>SM PS4 HOST</h2>
-  <div class="sub">سجاد ومقتدى</div>
-  <div class="wait" id="sm-wait">PLEASE WAIT</div>
-  <div class="desc" id="sm-desc">جارٍ تشغيل التفعيل... لا تغلق المتصفح</div>
+  <div class="ring-wrap">
+    <div class="ring-outer"></div>
+    <div class="ring-inner"></div>
+    <div class="ring-center">SM</div>
+  </div>
+
+  <div class="sm-title">SM PS4 HOST</div>
+  <div class="sm-sub">سجاد ومقتدى — GoldHEN 9.00 - 14.02</div>
+
+  <div class="laser-line"></div>
+
+  <div class="sm-wait" id="sm-wait">PLEASE WAIT</div>
+  <div class="sm-desc" id="sm-desc">جارٍ تشغيل التفعيل... لا تغلق المتصفح</div>
+
+  <div class="sm-credit">المبرمج: مقتدى علي 07740259340 | إشراف: سجاد مهدي 07779866610</div>
 </div>
 
 <script>
@@ -164,7 +253,7 @@ if (!isPS4) {
       }
       if (descEl) descEl.textContent = 'تم التفعيل بنجاح!';
     }
-  }, 1500);
+  }, 1200);
 })();
 </script>
 
