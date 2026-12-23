@@ -11,9 +11,9 @@
     padding: 0;
     width: 100%;
     height: 100%;
-    background: #05070a;
+    background: #04060a;
     overflow: hidden;
-    font-family: Arial, Tahoma, sans-serif;
+    font-family: Tahoma, Arial, sans-serif;
   }
   body > h1, body > hr, body > br {
     display: none !important;
@@ -25,114 +25,180 @@
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
     z-index: 999999;
-    background: #05070a;
+    background: #04060a;
     color: #f0d69a;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 20px;
+    padding: 16px;
+    box-sizing: border-box;
   }
 
-  /* الدائرة النيون الذهبية */
-  .ring-wrap {
+  /* إطار تيرمنال هاكر */
+  .term-box {
+    width: 94%;
+    max-width: 640px;
+    border: 1px solid #9c783e;
+    background: #06090f;
+    padding: 18px 16px 16px;
+    box-sizing: border-box;
     position: relative;
-    width: 112px;
-    height: 112px;
-    margin-bottom: 18px;
+    text-align: center;
   }
-  .ring-outer {
+  .term-box::before,
+  .term-box::after {
+    content: "";
     position: absolute;
-    top: 0; left: 0;
-    width: 112px;
-    height: 112px;
-    border-radius: 50%;
-    border: 3px solid rgba(240, 214, 154, 0.18);
-    border-top: 3px solid #f0d69a;
-    border-right: 3px solid #e51b32;
-    box-sizing: border-box;
-    animation: sm-spin 1.4s linear infinite;
+    width: 14px;
+    height: 14px;
+    border: 2px solid #f0d69a;
   }
-  .ring-inner {
-    position: absolute;
-    top: 10px; left: 10px;
-    width: 92px;
-    height: 92px;
-    border-radius: 50%;
-    border: 2px solid rgba(0, 229, 255, 0.15);
-    border-bottom: 2px solid #00e5ff;
-    box-sizing: border-box;
-    animation: sm-spin-rev 2.1s linear infinite;
+  .term-box::before {
+    top: -1px; left: -1px;
+    border-right: 0; border-bottom: 0;
   }
-  .ring-center {
-    position: absolute;
-    top: 0; left: 0;
-    width: 112px;
-    height: 112px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 34px;
-    font-weight: bold;
-    color: #f0d69a;
-    letter-spacing: 2px;
+  .term-box::after {
+    bottom: -1px; right: -1px;
+    border-left: 0; border-top: 0;
   }
 
-  /* خط ليزر أفقي خفيف جداً */
-  .laser-line {
-    width: 210px;
-    height: 2px;
+  .term-header {
+    direction: ltr;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 12px;
+    color: #e51b32;
+    text-align: left;
+    border-bottom: 1px solid #1d160c;
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .term-header .dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
     background: #e51b32;
-    margin: 0 auto 16px;
-    animation: sm-pulse 1.2s ease-in-out infinite;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  /* شعار SM الملكي بالأقواس */
+  .sm-emblem {
+    width: 150px;
+    height: 96px;
+    margin: 0 auto 10px;
+    display: block;
   }
 
   .sm-title {
+    direction: ltr;
+    font-family: "Courier New", Consolas, monospace;
     font-size: 26px;
     font-weight: bold;
     color: #f0d69a;
     margin: 0 0 4px;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
   }
   .sm-sub {
+    font-family: Tahoma, Arial, sans-serif;
     font-size: 14px;
     color: #cfd3dc;
     margin: 0 0 14px;
   }
+
+  .gold-divider {
+    width: 70%;
+    height: 1px;
+    margin: 0 auto 14px;
+    background: linear-gradient(90deg, transparent, #c9a45d, transparent);
+  }
+
+  /* سطور أوامر هاكر */
+  .term-lines {
+    direction: ltr;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 12px;
+    color: #9c783e;
+    text-align: left;
+    width: 88%;
+    margin: 0 auto 14px;
+    line-height: 1.7;
+  }
+  .term-lines span.ok {
+    color: #5bd67c;
+  }
+  .term-lines span.warn {
+    color: #e51b32;
+  }
+
   .sm-wait {
+    direction: ltr;
+    font-family: "Courier New", Consolas, monospace;
     font-size: 24px;
     font-weight: bold;
     color: #ffffff;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
+    letter-spacing: 3px;
+    animation: blink 1.3s step-end infinite;
+  }
+
+  .sm-progress {
+    width: 76%;
+    height: 7px;
+    background: #10141d;
+    border: 1px solid #4a3920;
+    border-radius: 999px;
+    margin: 0 auto 12px;
+    overflow: hidden;
+  }
+  .sm-progress-bar {
+    width: 36%;
+    height: 100%;
+    background: linear-gradient(90deg, #8e6c35, #f0d69a, #e51b32);
+    animation: slide 1.4s ease-in-out infinite alternate;
+  }
+
+  .sm-desc {
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 14px;
+    color: #c2c7d1;
+    line-height: 1.7;
+    min-height: 38px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .term-footer {
+    direction: ltr;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 11px;
+    color: #5bd67c;
+    text-align: left;
+    border-top: 1px solid #1d160c;
+    padding-top: 8px;
+    margin-top: 14px;
     letter-spacing: 1px;
   }
-  .sm-desc {
-    font-size: 14px;
-    color: #bfc4ce;
-    line-height: 1.7;
-    min-height: 40px;
-    max-width: 480px;
-  }
+
   .sm-credit {
     position: fixed;
-    left: 0; right: 0; bottom: 10px;
+    left: 0; right: 0; bottom: 8px;
+    z-index: 2;
+    font-family: Tahoma, Arial, sans-serif;
     font-size: 12px;
     color: #b9a36d;
     text-align: center;
   }
 
-  @keyframes sm-spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
   }
-  @keyframes sm-spin-rev {
-    0% { transform: rotate(360deg); }
-    100% { transform: rotate(0deg); }
-  }
-  @keyframes sm-pulse {
-    0%, 100% { opacity: 0.35; }
-    50% { opacity: 1; }
+  @keyframes slide {
+    0% { transform: translateX(-20%); }
+    100% { transform: translateX(190%); }
   }
 </style>
 </head>
@@ -214,19 +280,51 @@ if (!isPS4) {
 <h1 id="msgs">Loading...</h1>
 
 <div id="sm-ui">
-  <div class="ring-wrap">
-    <div class="ring-outer"></div>
-    <div class="ring-inner"></div>
-    <div class="ring-center">SM</div>
+  <div class="term-box">
+    <div class="term-header"><span class="dot"></span> SM-HOST // ROOT@PS4:~# goldhen --start --fw=9.00-14.02</div>
+
+    <!-- شعار SM ملكي SVG خفيف جداً -->
+    <svg class="sm-emblem" viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="smGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#f5e2b3"/>
+          <stop offset="50%" stop-color="#c9a45d"/>
+          <stop offset="100%" stop-color="#8e6c35"/>
+        </linearGradient>
+        <linearGradient id="smSilver" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#9aa3b2"/>
+        </linearGradient>
+      </defs>
+      <path d="M30 55 V30 H60" fill="none" stroke="#f0d69a" stroke-width="4"/>
+      <path d="M240 30 H270 V55" fill="none" stroke="#f0d69a" stroke-width="4"/>
+      <path d="M30 135 V160 H60" fill="none" stroke="#f0d69a" stroke-width="4"/>
+      <path d="M240 160 H270 V135" fill="none" stroke="#f0d69a" stroke-width="4"/>
+      <path d="M118 56 H78 C62 56 52 66 52 80 C52 94 62 102 78 102 H102 C112 102 118 107 118 115 C118 123 112 128 102 128 H58 V144 H104 C124 144 136 133 136 114 C136 96 124 86 104 86 H80 C72 86 68 82 68 76 C68 70 72 66 80 66 H118 Z" fill="url(#smSilver)"/>
+      <path d="M154 144 V56 H176 L198 106 L220 56 H242 V144 H224 V86 L204 132 H190 L170 86 V144 Z" fill="url(#smGold)"/>
+    </svg>
+
+    <div class="sm-title">SM PS4 HOST</div>
+    <div class="sm-sub">سجاد ومقتدى — GoldHEN 9.00 - 14.02</div>
+
+    <div class="gold-divider"></div>
+
+    <div class="term-lines">
+      > Detecting firmware ......... <span class="ok">OK</span><br>
+      > Loading webkit chain ....... <span class="ok">READY</span><br>
+      > Injecting payload ......... <span class="warn">WAIT</span>
+    </div>
+
+    <div class="sm-wait" id="sm-wait">PLEASE WAIT</div>
+
+    <div class="sm-progress">
+      <div class="sm-progress-bar"></div>
+    </div>
+
+    <div class="sm-desc" id="sm-desc">جارٍ تشغيل محرك التفعيل... لا تغلق المتصفح</div>
+
+    <div class="term-footer">[ STATUS: PROCESSING ] [ DO NOT CLOSE BROWSER ]</div>
   </div>
-
-  <div class="sm-title">SM PS4 HOST</div>
-  <div class="sm-sub">سجاد ومقتدى — GoldHEN 9.00 - 14.02</div>
-
-  <div class="laser-line"></div>
-
-  <div class="sm-wait" id="sm-wait">PLEASE WAIT</div>
-  <div class="sm-desc" id="sm-desc">جارٍ تشغيل التفعيل... لا تغلق المتصفح</div>
 
   <div class="sm-credit">المبرمج: مقتدى علي 07740259340 | إشراف: سجاد مهدي 07779866610</div>
 </div>
@@ -242,7 +340,7 @@ if (!isPS4) {
     lastMsg = msgText;
     if (/Unsupported|not Found|Error/i.test(msgText)) {
       if (waitEl) {
-        waitEl.textContent = 'تنبيه';
+        waitEl.textContent = 'ERROR';
         waitEl.style.color = '#ff8a8a';
       }
       if (descEl) descEl.textContent = msgText;
