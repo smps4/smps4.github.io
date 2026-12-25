@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" manifest="g2all/wobkot.manifest">
+<html lang="ar" dir="rtl" manifest="host/cache.appcache">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
@@ -11,8 +11,6 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#04060a;overflow:
 #stage{position:fixed;top:0;left:0;width:100%;height:100%;background:#04060a;display:flex;align-items:center;justify-content:center}
 #frame{position:relative;width:100vw;height:56.25vw;max-height:100vh;max-width:177.7778vh;background:#04060a;overflow:hidden}
 #bg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:fill;display:block;user-select:none;-webkit-user-drag:none}
-
-/* زر «ابدأ الآن» بالمساحة الفارغة تحت Jailbreak وفوق سطر التفعيل */
 #start-btn{
   position:absolute;
   left:35%;
@@ -27,34 +25,12 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#04060a;overflow:
   -webkit-user-select:none;
 }
 #start-btn .txt{
-  position:absolute;
-  left:0;
-  right:0;
-  top:50%;
-  margin-top:-16px;
-  height:32px;
-  line-height:32px;
-  text-align:center;
-  font-size:22px;
-  font-weight:bold;
-  color:#f0d69a;
-  letter-spacing:1px;
-  text-shadow:0 2px 6px #000;
+  position:absolute;left:0;right:0;top:50%;margin-top:-16px;height:32px;line-height:32px;
+  text-align:center;font-size:22px;font-weight:bold;color:#f0d69a;letter-spacing:1px;text-shadow:0 2px 6px #000;
 }
-#start-btn.waiting{
-  border-color:#ffffff;
-  background:rgba(15,18,24,.95);
-}
-#start-btn.waiting .txt{
-  color:#ffffff;
-  font-family:"Courier New",Consolas,monospace;
-  font-size:19px;
-  letter-spacing:2px;
-}
-#start-btn:hover{
-  border-color:#fff3d1;
-  background:rgba(22,17,10,.92);
-}
+#start-btn.waiting{border-color:#fff;background:rgba(15,18,24,.95)}
+#start-btn.waiting .txt{color:#fff;font-family:"Courier New",Consolas,monospace;font-size:19px;letter-spacing:2px}
+#start-btn:hover{border-color:#fff3d1;background:rgba(22,17,10,.92)}
 #start-btn:active{opacity:.88}
 </style>
 </head>
@@ -65,28 +41,18 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#04060a;overflow:
     <div id="start-btn" role="button" tabindex="0"><div class="txt" id="btn-txt">ابدأ الآن</div></div>
   </div>
 </div>
-
 <script>
 (function(){
-  var btn = document.getElementById('start-btn');
-  var txt = document.getElementById('btn-txt');
-  var busy = false;
-
+  var btn=document.getElementById('start-btn'), txt=document.getElementById('btn-txt'), busy=false;
   function go(){
     if(busy) return;
-    busy = true;
-    btn.className = 'waiting';
-    txt.innerHTML = 'PLEASE WAIT...';
-    setTimeout(function(){
-      window.location.href = 'g2all/index.html';
-    }, 450);
+    busy=true;
+    btn.className='waiting';
+    txt.innerHTML='PLEASE WAIT...';
+    setTimeout(function(){ window.location.replace('host/index.html'); }, 350);
   }
-
-  btn.onclick = go;
-  btn.addEventListener('touchend', function(e){
-    e.preventDefault();
-    go();
-  }, false);
+  btn.onclick=go;
+  btn.addEventListener('touchend',function(e){e.preventDefault();go();},false);
 })();
 </script>
 </body>
