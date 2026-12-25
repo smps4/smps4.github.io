@@ -7,180 +7,82 @@
 <title>SM PS4 HOST — سجاد ومقتدى</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;width:100%;height:100%;background:#04060a;overflow:hidden;font-family:Arial,Tahoma,sans-serif;color:#fff}
+html,body{margin:0;padding:0;width:100%;height:100%;background:#04060a;overflow:hidden;font-family:Tahoma,Arial,sans-serif;color:#fff}
 #stage{position:fixed;top:0;left:0;width:100%;height:100%;background:#04060a;display:flex;align-items:center;justify-content:center}
 #frame{position:relative;width:100vw;height:56.25vw;max-height:100vh;max-width:177.7778vh;background:#04060a;overflow:hidden}
 #bg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:fill;display:block;user-select:none;-webkit-user-drag:none}
-#hotspot{
+
+#start-btn{
   position:absolute;
-  left:29.2%;
-  top:56.0%;
-  width:41.6%;
-  height:12.5%;
-  border:0;
-  background:transparent;
-  cursor:pointer;
+  left:30%;
+  top:57.5%;
+  width:40%;
+  height:12%;
+  z-index:10;
+  border:2px solid #e6d2a8;
   border-radius:16px;
-  -webkit-tap-highlight-color:transparent;
+  background:rgba(7,10,16,.92);
+  cursor:pointer;
+  display:table;
+  text-align:center;
+  box-shadow:0 0 18px rgba(240,214,154,.35), inset 0 0 12px rgba(240,214,154,.18);
+  -webkit-user-select:none;
 }
-#hotspot:focus{outline:3px solid #f0d69a;outline-offset:2px}
-#hotspot:hover{box-shadow:0 0 28px rgba(240,214,154,.55);background:rgba(240,214,154,.06)}
-#status{
-  position:absolute;
-  left:50%;
-  top:5%;
-  transform:translateX(-50%);
-  padding:6px 18px;
-  border-radius:999px;
-  background:rgba(5,7,10,.86);
-  border:1px solid rgba(240,214,154,.45);
-  color:#f0d69a;
-  font-size:15px;
+#start-btn .txt{
+  display:table-cell;
+  vertical-align:middle;
+  text-align:center;
+  font-size:26px;
   font-weight:bold;
-  white-space:nowrap;
-  display:none;
-  z-index:5;
-  pointer-events:none;
-}
-#status.show{display:block}
-#status.done{border-color:#5bd67c;color:#8ef58e}
-#status.err{border-color:#ff5a5a;color:#ff8a8a}
-#net{
-  position:absolute;
-  top:2.2%;
-  right:2.2%;
-  padding:5px 14px;
-  border-radius:999px;
-  background:rgba(5,7,10,.78);
-  border:1px solid rgba(240,214,154,.35);
   color:#f0d69a;
-  font-size:12px;
-  font-weight:bold;
-  z-index:5;
-  pointer-events:none;
+  letter-spacing:1px;
+  text-shadow:0 2px 8px #000;
 }
-#net.off{border-color:#5bd67c;color:#8ef58e}
+#start-btn.waiting{
+  border-color:#ffffff;
+  background:rgba(15,18,24,.96);
+}
+#start-btn.waiting .txt{
+  color:#ffffff;
+  font-family:"Courier New",Consolas,monospace;
+  letter-spacing:2px;
+}
+#start-btn:hover{
+  border-color:#fff3d1;
+  background:rgba(22,17,10,.95);
+}
+#start-btn:active{opacity:.88}
 </style>
 </head>
 <body>
 <div id="stage">
   <div id="frame">
-    <img id="bg" src="bg.jpg" alt="SM PS4 HOST — Sajjad & Moqtada">
-    <div id="net">PS4 — فحص...</div>
-    <button id="hotspot" type="button" aria-label="تفعيل GOLDHEN"></button>
-    <div id="status"></div>
+    <img id="bg" src="bg.jpg" alt="SM PS4 HOST">
+    <div id="start-btn" role="button" tabindex="0"><div class="txt" id="btn-txt">ابدأ الآن</div></div>
   </div>
 </div>
 
 <script>
 (function(){
-  var hotspot = document.getElementById('hotspot');
-  var statusEl = document.getElementById('status');
-  var netEl = document.getElementById('net');
-  var appCache = window.applicationCache;
+  var btn = document.getElementById('start-btn');
+  var txt = document.getElementById('btn-txt');
   var busy = false;
-  var cacheReady = false;
 
-  function setStatus(text, cls){
-    statusEl.textContent = text;
-    statusEl.className = 'show' + (cls ? ' ' + cls : '');
-  }
-
-  function detectFw(){
-    var ua = navigator.userAgent || '';
-    var m = ua.match(/PlayStation 4\/(\d+\.\d+)/) || ua.match(/PS4[^\d]*(\d+\.\d+)/) || ua.match(/(\d{1,2}\.\d{2})/);
-    return m ? m[1] : '';
-  }
-  var fw = detectFw();
-
-  function updateNet(){
-    if(navigator.onLine){
-      netEl.className = '';
-      netEl.textContent = 'PS4 ' + (fw || '') + ' — متصل';
-    } else {
-      netEl.className = 'off';
-      netEl.textContent = 'PS4 ' + (fw || '') + ' — أوفلاين جاهز';
-    }
-  }
-  updateNet();
-  window.addEventListener('online', updateNet, false);
-  window.addEventListener('offline', updateNet, false);
-
-  function isCacheActuallyReady(){
-    if(!appCache) return false;
-    return (appCache.status === appCache.IDLE) || (appCache.status === appCache.UPDATEREADY);
-  }
-
-  if(appCache){
-    appCache.addEventListener('checking', function(){
-      cacheReady = false;
-      setStatus('جارٍ فحص التخزين المؤقت...', '');
-    }, false);
-
-    appCache.addEventListener('downloading', function(){
-      cacheReady = false;
-      setStatus('جارٍ تحميل ملفات الهاك للتخزين المؤقت...', '');
-    }, false);
-
-    appCache.addEventListener('progress', function(e){
-      var p = 35;
-      if(e && e.lengthComputable && e.total > 0) p = Math.round((e.loaded / e.total) * 100);
-      setStatus('جارٍ حفظ ملفات الهاك... ' + p + '%', '');
-    }, false);
-
-    appCache.addEventListener('cached', function(){
-      cacheReady = true;
-      setStatus('DONE ✓ — التخزين المؤقت جاهز. أغلق المتصفح وأعد فتحه ثم اضغط تفعيل GOLDHEN', 'done');
-      setTimeout(function(){ statusEl.className = ''; }, 5000);
-    }, false);
-
-    appCache.addEventListener('updateready', function(){
-      try{ appCache.swapCache(); }catch(x){}
-      cacheReady = true;
-      setStatus('DONE ✓ — تم تحديث الكاش، اضغط تفعيل GOLDHEN', 'done');
-      setTimeout(function(){ statusEl.className = ''; }, 4000);
-    }, false);
-
-    appCache.addEventListener('noupdate', function(){
-      cacheReady = true;
-      setStatus('DONE ✓ — الكاش جاهز ومحدث مسبقاً', 'done');
-      setTimeout(function(){ statusEl.className = ''; }, 3000);
-    }, false);
-
-    appCache.addEventListener('error', function(){
-      cacheReady = false;
-      if(navigator.onLine) setStatus('تنبيه: الكاش لم يكتمل، تأكد من الإنترنت وأعد فتح الصفحة', 'err');
-    }, false);
-
-    if(!navigator.onLine && isCacheActuallyReady()){
-      cacheReady = true;
-      setStatus('جاهز أوفلاين ✓ — اضغط تفعيل GOLDHEN', 'done');
-    }
-  }
-
-  hotspot.onclick = function(){
+  function go(){
     if(busy) return;
-
-    if(!navigator.onLine){
-      busy = true;
-      setStatus('PLEASE WAIT — جارٍ فتح المحرك أوفلاين...', '');
-      setTimeout(function(){
-        window.location.href = 'g2all/index.html';
-      }, 500);
-      return;
-    }
-
-    if(!isCacheActuallyReady()){
-      setStatus('انتظر قليلاً... التخزين المؤقت لسه يكتمل، لا تضغط قبل ظهور DONE ✓', 'err');
-      return;
-    }
-
     busy = true;
-    setStatus('جارٍ فتح GoldHEN Multi FW (9.00 - 14.02)...', '');
+    btn.className = 'waiting';
+    txt.innerHTML = 'PLEASE WAIT...';
     setTimeout(function(){
       window.location.href = 'g2all/index.html';
-    }, 400);
-  };
+    }, 450);
+  }
+
+  btn.onclick = go;
+  btn.addEventListener('touchend', function(e){
+    e.preventDefault();
+    go();
+  }, false);
 })();
 </script>
 </body>
