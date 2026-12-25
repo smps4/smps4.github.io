@@ -7,45 +7,164 @@
 <link rel="stylesheet" href="style.css">
 <style>
   html, body {
-    margin: 0; padding: 0; width: 100%; height: 100%;
-    background: #04060a; overflow: hidden;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: #04060a;
+    color: #f0d69a;
+    overflow: hidden;
     font-family: Tahoma, Arial, sans-serif;
   }
-  body > h1, body > hr, body > br { display: none !important; }
-  #msgs { display: none !important; }
-  #sm-stage {
-    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-    z-index: 999999; background: #04060a;
-    display: flex; align-items: center; justify-content: center;
+  body > h1, body > hr, body > br {
+    display: none !important;
   }
-  #sm-bg {
-    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-    object-fit: fill; z-index: 1; user-select: none; -webkit-user-drag: none;
-  }
-  #sm-overlay {
-    position: absolute; left: 32.5%; top: 64.5%;
-    width: 35.0%; height: 13.5%;
-    z-index: 2;
-    border: 2px solid #e6d2a8;
-    border-radius: 14px;
-    background: rgba(7,10,16,.88);
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    text-align: center; padding: 6px 10px;
+  #sm-wrap {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 999999;
+    background: #04060a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
     box-sizing: border-box;
   }
-  .sm-wait {
+
+  /* الدوائر النيون اللي تدور */
+  .radar {
+    position: relative;
+    width: 132px;
+    height: 132px;
+    margin-bottom: 18px;
+  }
+  .ring1 {
+    position: absolute;
+    top: 0; left: 0;
+    width: 132px; height: 132px;
+    border-radius: 50%;
+    border: 3px solid rgba(240,214,154,0.15);
+    border-top: 3px solid #f0d69a;
+    border-right: 3px solid #e51b32;
+    box-sizing: border-box;
+    animation: spin 1.5s linear infinite;
+  }
+  .ring2 {
+    position: absolute;
+    top: 12px; left: 12px;
+    width: 108px; height: 108px;
+    border-radius: 50%;
+    border: 2px solid rgba(0,229,255,0.15);
+    border-bottom: 2px solid #00e5ff;
+    border-left: 2px solid #5bd67c;
+    box-sizing: border-box;
+    animation: spinRev 2.2s linear infinite;
+  }
+  .ring3 {
+    position: absolute;
+    top: 26px; left: 26px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    border: 2px dashed rgba(240,214,154,0.45);
+    box-sizing: border-box;
+    animation: spin 4s linear infinite;
+  }
+  .core {
+    position: absolute;
+    top: 0; left: 0;
+    width: 132px; height: 132px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    font-weight: bold;
+    color: #f0d69a;
+    letter-spacing: 2px;
+  }
+
+  .sm-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #f0d69a;
+    margin: 0 0 4px;
+    letter-spacing: 1px;
+  }
+  .sm-sub {
+    font-size: 14px;
+    color: #cfd3dc;
+    margin: 0 0 14px;
+  }
+
+  /* خط الليزر المتحرك */
+  .laser-wrap {
+    width: 220px;
+    height: 4px;
+    background: #10141d;
+    border: 1px solid #3b2f1a;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .laser {
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(90deg, #8e6c35, #f0d69a, #e51b32);
+    animation: slide 1.2s ease-in-out infinite alternate;
+  }
+
+  #msgs {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ffffff;
+    margin: 8px 0 0;
+    line-height: 1.6;
+    max-width: 560px;
     direction: ltr;
     font-family: "Courier New", Consolas, monospace;
-    font-size: 20px; font-weight: bold;
-    color: #fff; letter-spacing: 2px;
   }
-  .sm-desc {
-    font-size: 11px; color: #cfd3dc; margin-top: 4px;
+  .sm-credit {
+    position: fixed;
+    left: 0; right: 0; bottom: 8px;
+    font-size: 12px;
+    color: #b9a36d;
+    text-align: center;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  @keyframes spinRev {
+    0% { transform: rotate(360deg); }
+    100% { transform: rotate(0deg); }
+  }
+  @keyframes slide {
+    0% { transform: translateX(-30%); }
+    100% { transform: translateX(180%); }
   }
 </style>
 </head>
 <body>
+
+<div id="sm-wrap">
+  <div class="radar">
+    <div class="ring1"></div>
+    <div class="ring2"></div>
+    <div class="ring3"></div>
+    <div class="core">SM</div>
+  </div>
+
+  <div class="sm-title">SM PS4 HOST</div>
+  <div class="sm-sub">سجاد ومقتدى — GoldHEN 7.00 - 14.05</div>
+
+  <div class="laser-wrap"><div class="laser"></div></div>
+
+  <h1 id="msgs">Loading GoldHEN... Please Wait</h1>
+</div>
+
+<div class="sm-credit">المبرمج: مقتدى علي 07740259340 | إشراف: سجاد مهدي 07779866610</div>
 
 <script>
 var uaFull = navigator.userAgent;
@@ -55,45 +174,17 @@ var fwVersion = isPS4 ? match[1] : "Unknown";
 var fwNum = parseFloat(fwVersion);
 
 function onScriptError() {
-  if (typeof msgs !== 'undefined' && msgs) {
-    msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
-  }
-  var d = document.getElementById('sm-desc');
-  if (d) d.textContent = 'تعذر تحميل المحرك. امسح بيانات المتصفح ثم أعد المحاولة.';
-  var w = document.getElementById('sm-wait');
-  if (w) { w.textContent = 'ERROR'; w.style.color = '#ff8a8a'; }
-}
-
-function injectExploit() {
-  if (fwNum == 5.05 || fwNum == 5.07) {
-    var script = document.createElement('script');
-    script.src = "505/exploit.js";
-    script.onerror = onScriptError;
-    document.head.appendChild(script);
-  } else if (fwNum >= 7.00 && fwNum <= 8.52) {
-    var script = document.createElement('script');
-    script.type = 'module';
-    script.src = "700/alert.js";
-    script.onerror = onScriptError;
-    document.head.appendChild(script);
-  } else if (fwNum >= 9.00 && fwNum <= 14.05) {
-    var script = document.createElement('script');
-    script.src = "wobkot/main.js";
-    script.onerror = onScriptError;
-    document.head.appendChild(script);
-  }
+  var m = document.getElementById('msgs');
+  if (m) m.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
 }
 
 if (!isPS4) {
   document.addEventListener("DOMContentLoaded", function() {
-    if (typeof msgs !== 'undefined' && msgs) msgs.innerHTML = "Only for PS4";
-    var w = document.getElementById('sm-wait');
-    var d = document.getElementById('sm-desc');
-    if (w) w.textContent = 'PS4 ONLY';
-    if (d) d.textContent = 'هذه الصفحة تعمل فقط على جهاز PS4.';
+    var m = document.getElementById('msgs');
+    if (m) m.innerHTML = "Only for PS4 with Firmware 7.00 to 14.05";
   });
 } else {
-  if (window.applicationCache.status == '0') {
+  if (window.applicationCache && window.applicationCache.status == '0') {
     if (fwNum == 5.05 || fwNum == 5.07) {
       window.location.replace("cache505.html");
     } else if (fwNum >= 7.00 && fwNum <= 8.52) {
@@ -102,42 +193,30 @@ if (!isPS4) {
       window.location.replace("cachewobkot.html");
     }
   } else {
-    window.addEventListener('load', function() {
-      setTimeout(injectExploit, 500);
-    }, false);
+    if (fwNum == 5.05 || fwNum == 5.07) {
+      var script = document.createElement('script');
+      script.src = "505/exploit.js";
+      script.onerror = onScriptError;
+      document.head.appendChild(script);
+    } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+      var script = document.createElement('script');
+      script.type = 'module';
+      script.src = "700/alert.js";
+      script.onerror = onScriptError;
+      document.head.appendChild(script);
+    } else if (fwNum >= 9.00 && fwNum <= 14.05) {
+      var script = document.createElement('script');
+      script.src = "wobkot/main.js";
+      script.onerror = onScriptError;
+      document.head.appendChild(script);
+    } else {
+      document.addEventListener("DOMContentLoaded", function() {
+        var m = document.getElementById('msgs');
+        if (m) m.innerHTML = 'Unsupported Firmware: ' + fwVersion;
+      });
+    }
   }
 }
 </script>
-
-<h1 id="msgs">Loading...</h1>
-
-<div id="sm-stage">
-  <img id="sm-bg" src="../bg.jpg" alt="SM PS4 HOST">
-  <div id="sm-overlay">
-    <div class="sm-wait" id="sm-wait">PLEASE WAIT</div>
-    <div class="sm-desc" id="sm-desc">جارٍ تشغيل المحرك... لا تغلق المتصفح</div>
-  </div>
-</div>
-
-<script>
-(function(){
-  var lastMsg = '';
-  var waitEl = document.getElementById('sm-wait');
-  var descEl = document.getElementById('sm-desc');
-  setInterval(function(){
-    var msgText = (typeof msgs !== 'undefined' && msgs) ? (msgs.textContent || '') : '';
-    if (msgText === lastMsg) return;
-    lastMsg = msgText;
-    if (/Unsupported|not Found|Error/i.test(msgText)) {
-      if (waitEl) { waitEl.textContent = 'ERROR'; waitEl.style.color = '#ff8a8a'; }
-      if (descEl) descEl.textContent = msgText;
-    } else if (/success|done|ready|sent|jailbroken|loaded|exploit/i.test(msgText)) {
-      if (waitEl) { waitEl.textContent = 'DONE ✓'; waitEl.style.color = '#8ef58e'; }
-      if (descEl) descEl.textContent = 'تم التفعيل بنجاح!';
-    }
-  }, 1000);
-})();
-</script>
-
 </body>
 </html>
