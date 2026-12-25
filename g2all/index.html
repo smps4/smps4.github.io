@@ -3,167 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-<title>SM PS4 HOST — Control Panel</title>
+<title>SM PS4 HOST</title>
 <link rel="stylesheet" href="style.css">
 <style>
   html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    background: #04060a;
-    overflow: hidden;
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: #04060a; overflow: hidden;
     font-family: Tahoma, Arial, sans-serif;
   }
-  body > h1, body > hr, body > br {
-    display: none !important;
+  body > h1, body > hr, body > br { display: none !important; }
+  #msgs { display: none !important; }
+  #sm-stage {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 999999; background: #04060a;
+    display: flex; align-items: center; justify-content: center;
   }
-  #msgs {
-    display: none !important;
+  #sm-bg {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: fill; z-index: 1; user-select: none; -webkit-user-drag: none;
   }
-  #sm-panel {
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    z-index: 999999;
-    background: #04060a;
-    color: #e6e6ee;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 14px;
+  #sm-overlay {
+    position: absolute; left: 32.5%; top: 64.5%;
+    width: 35.0%; height: 13.5%;
+    z-index: 2;
+    border: 2px solid #e6d2a8;
+    border-radius: 14px;
+    background: rgba(7,10,16,.88);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 6px 10px;
     box-sizing: border-box;
   }
-  .dash {
-    width: 96%;
-    max-width: 680px;
-    border: 1px solid #9c783e;
-    background: #070a10;
-    border-radius: 10px;
-    overflow: hidden;
-    box-sizing: border-box;
-  }
-  .dash-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 14px;
-    background: #0b0f17;
-    border-bottom: 1px solid #261e11;
+  .sm-wait {
     direction: ltr;
-    font-family: "Courier New", monospace;
-    font-size: 12px;
-    color: #f0d69a;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 20px; font-weight: bold;
+    color: #fff; letter-spacing: 2px;
   }
-  .dash-top .brand {
-    font-weight: bold;
-    letter-spacing: 1px;
-  }
-  .dash-top .badge {
-    padding: 3px 8px;
-    border: 1px solid #5bd67c;
-    color: #8ef58e;
-    border-radius: 4px;
-    font-size: 11px;
-  }
-  .dash-top .badge.off {
-    border-color: #9c783e;
-    color: #f0d69a;
-  }
-  .dash-body {
-    display: flex;
-    flex-wrap: wrap;
-    padding: 12px;
-    gap: 10px;
-    box-sizing: border-box;
-  }
-  .card {
-    flex: 1 1 280px;
-    border: 1px solid #241d12;
-    background: #05070c;
-    padding: 12px;
-    border-radius: 6px;
-    box-sizing: border-box;
-  }
-  .card-title {
-    font-family: "Courier New", monospace;
-    font-size: 12px;
-    color: #e51b32;
-    border-bottom: 1px solid #1a140c;
-    padding-bottom: 6px;
-    margin-bottom: 10px;
-    direction: ltr;
-    text-align: left;
-  }
-  .console {
-    direction: ltr;
-    text-align: left;
-    font-family: "Courier New", monospace;
-    font-size: 11px;
-    line-height: 1.8;
-    color: #b99f68;
-    min-height: 96px;
-    white-space: pre-line;
-  }
-  .console .ok { color: #5bd67c; }
-  .console .warn { color: #e51b32; }
-  .row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 13px;
-    padding: 5px 0;
-    border-bottom: 1px dashed #1a140c;
-  }
-  .row span.val {
-    color: #f0d69a;
-    font-family: "Courier New", monospace;
-    font-size: 12px;
-  }
-  .btn-start {
-    width: 100%;
-    margin-top: 10px;
-    padding: 14px 10px;
-    border-radius: 8px;
-    border: 1px solid #f0d69a;
-    background: #9e1227;
-    color: #fff;
-    font-size: 18px;
-    font-weight: bold;
-    cursor: pointer;
-    font-family: Tahoma, Arial, sans-serif;
-  }
-  .btn-start:active {
-    transform: scale(.985);
-  }
-  .btn-start:disabled {
-    opacity: 0.5;
-    cursor: default;
-  }
-  .wait-line {
-    margin-top: 10px;
-    text-align: center;
-    direction: ltr;
-    font-family: "Courier New", monospace;
-    font-size: 18px;
-    font-weight: bold;
-    color: #ffffff;
-    min-height: 26px;
-  }
-  .desc {
-    margin-top: 6px;
-    text-align: center;
-    font-size: 12px;
-    color: #bfc4ce;
-    min-height: 32px;
-  }
-  .dash-foot {
-    padding: 8px 12px;
-    background: #090c12;
-    border-top: 1px solid #261e11;
-    text-align: center;
-    font-size: 11px;
-    color: #b9a36d;
+  .sm-desc {
+    font-size: 11px; color: #cfd3dc; margin-top: 4px;
   }
 </style>
 </head>
@@ -176,162 +54,73 @@ var isPS4 = match !== null;
 var fwVersion = isPS4 ? match[1] : "Unknown";
 var fwNum = parseFloat(fwVersion);
 
-function logLine(text, cls) {
-    var c = document.getElementById('sm-console');
-    if (!c) return;
-    var span = document.createElement('div');
-    if (cls) span.className = cls;
-    span.textContent = text;
-    c.appendChild(span);
-}
-
 function onScriptError() {
-    if (typeof msgs !== 'undefined' && msgs) {
-        msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
-    }
-    var d = document.getElementById('sm-desc');
-    if (d) d.textContent = 'تعذر تحميل ملفات المحرك. امسح بيانات المتصفح ثم أعد المحاولة.';
-    var w = document.getElementById('sm-wait');
-    if (w) {
-        w.textContent = 'ERROR';
-        w.style.color = '#ff8a8a';
-    }
-    logLine('[!] Script load error', 'warn');
+  if (typeof msgs !== 'undefined' && msgs) {
+    msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
+  }
+  var d = document.getElementById('sm-desc');
+  if (d) d.textContent = 'تعذر تحميل المحرك. امسح بيانات المتصفح ثم أعد المحاولة.';
+  var w = document.getElementById('sm-wait');
+  if (w) { w.textContent = 'ERROR'; w.style.color = '#ff8a8a'; }
 }
 
-function launchExploit() {
-    var btn = document.getElementById('sm-start-btn');
-    var w = document.getElementById('sm-wait');
-    var d = document.getElementById('sm-desc');
-
-    if (btn) btn.disabled = true;
-    if (w) {
-        w.textContent = 'PLEASE WAIT';
-        w.style.color = '#ffffff';
-    }
-    if (d) d.textContent = 'جارٍ تشغيل محرك التفعيل... لا تغلق المتصفح';
-    logLine('[>] Injecting payload chain...', '');
-
-    if (!isPS4) {
-        if (w) w.textContent = 'PS4 ONLY';
-        if (d) d.textContent = 'هذه الصفحة تعمل فقط على جهاز PS4.';
-        return;
-    }
-
-    if (fwNum == 5.05 || fwNum == 5.07) {
-        var script = document.createElement('script');
-        script.src = "505/exploit.js";
-        script.onerror = onScriptError;
-        document.head.appendChild(script);
-    }
-    else if (fwNum >= 7.00 && fwNum <= 8.52) {
-        var script = document.createElement('script');
-        script.type = 'module';
-        script.src = "700/alert.js";
-        script.onerror = onScriptError;
-        document.head.appendChild(script);
-    }
-    else if (fwNum >= 9.00 && fwNum <= 14.05) {
-        var script = document.createElement('script');
-        script.src = "wobkot/main.js";
-        script.onerror = onScriptError;
-        document.head.appendChild(script);
-    }
-    else {
-        if (w) {
-            w.textContent = 'غير مدعوم';
-            w.style.color = '#ff8a8a';
-        }
-        if (d) d.textContent = 'نظامك ' + fwVersion + ' غير مدعوم حالياً.';
-        logLine('[!] Unsupported firmware: ' + fwVersion, 'warn');
-    }
+function injectExploit() {
+  if (fwNum == 5.05 || fwNum == 5.07) {
+    var script = document.createElement('script');
+    script.src = "505/exploit.js";
+    script.onerror = onScriptError;
+    document.head.appendChild(script);
+  } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+    var script = document.createElement('script');
+    script.type = 'module';
+    script.src = "700/alert.js";
+    script.onerror = onScriptError;
+    document.head.appendChild(script);
+  } else if (fwNum >= 9.00 && fwNum <= 14.05) {
+    var script = document.createElement('script');
+    script.src = "wobkot/main.js";
+    script.onerror = onScriptError;
+    document.head.appendChild(script);
+  }
 }
 
 if (!isPS4) {
-    document.addEventListener("DOMContentLoaded", function() {
-        if (typeof msgs !== 'undefined' && msgs) {
-            msgs.innerHTML = "Only for PS4";
-        }
-        var w = document.getElementById('sm-wait');
-        var d = document.getElementById('sm-desc');
-        if (w) w.textContent = 'PS4 ONLY';
-        if (d) d.textContent = 'هذه الصفحة تعمل فقط على جهاز PS4.';
-        logLine('[!] Desktop browser detected (PS4 only)', 'warn');
-    });
+  document.addEventListener("DOMContentLoaded", function() {
+    if (typeof msgs !== 'undefined' && msgs) msgs.innerHTML = "Only for PS4";
+    var w = document.getElementById('sm-wait');
+    var d = document.getElementById('sm-desc');
+    if (w) w.textContent = 'PS4 ONLY';
+    if (d) d.textContent = 'هذه الصفحة تعمل فقط على جهاز PS4.';
+  });
 } else {
-    if (window.applicationCache.status == '0') {
-        if (fwNum == 5.05 || fwNum == 5.07) {
-            window.location.replace("cache505.html");
-        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
-            window.location.replace("cache700.html");
-        } else if (fwNum >= 9.00 && fwNum <= 14.05) {
-            window.location.replace("cachewobkot.html");
-        }
+  if (window.applicationCache.status == '0') {
+    if (fwNum == 5.05 || fwNum == 5.07) {
+      window.location.replace("cache505.html");
+    } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+      window.location.replace("cache700.html");
+    } else if (fwNum >= 9.00 && fwNum <= 14.05) {
+      window.location.replace("cachewobkot.html");
     }
+  } else {
+    window.addEventListener('load', function() {
+      setTimeout(injectExploit, 500);
+    }, false);
+  }
 }
 </script>
 
 <h1 id="msgs">Loading...</h1>
 
-<div id="sm-panel">
-  <div class="dash">
-    <div class="dash-top">
-      <span class="brand">SM PS4 HOST // CONTROL PANEL</span>
-      <span id="net-badge" class="badge off">OFFLINE READY</span>
-    </div>
-
-    <div class="dash-body">
-      <div class="card">
-        <div class="card-title">> EXPLOIT CONSOLE</div>
-        <div id="sm-console" class="console">
-          <div>[+] System initialized</div>
-          <div>[+] Firmware: <span id="fw-val">...</span></div>
-          <div>[+] Supported: 7.00 - 14.05</div>
-          <div>[>] Ready to launch GoldHEN</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">> ENGINE CONTROL</div>
-        <div class="row"><span>Target FW</span><span class="val" id="fw-val2">7.00 - 14.05</span></div>
-        <div class="row"><span>Payload</span><span class="val">GoldHEN v2.4b19</span></div>
-        <div class="row"><span>Chain</span><span class="val">Wobkot / 700</span></div>
-
-        <button id="sm-start-btn" class="btn-start" type="button" onclick="launchExploit()">تشغيل التفعيل الآن</button>
-
-        <div id="sm-wait" class="wait-line">READY</div>
-        <div id="sm-desc" class="desc">اضغط زر التشغيل لبدء حقن GoldHEN</div>
-      </div>
-    </div>
-
-    <div class="dash-foot">
-      المبرمج: مقتدى علي 07740259340 | إشراف: سجاد مهدي 07779866610
-    </div>
+<div id="sm-stage">
+  <img id="sm-bg" src="../bg.jpg" alt="SM PS4 HOST">
+  <div id="sm-overlay">
+    <div class="sm-wait" id="sm-wait">PLEASE WAIT</div>
+    <div class="sm-desc" id="sm-desc">جارٍ تشغيل المحرك... لا تغلق المتصفح</div>
   </div>
 </div>
 
 <script>
 (function(){
-  var fw1 = document.getElementById('fw-val');
-  var fw2 = document.getElementById('fw-val2');
-  if (fw1) fw1.textContent = fwVersion;
-  if (fw2) fw2.textContent = (fwVersion === 'Unknown' ? '7.00 - 14.05' : fwVersion);
-
-  var badge = document.getElementById('net-badge');
-  function updNet(){
-    if (!badge) return;
-    if (navigator.onLine) {
-      badge.textContent = 'ONLINE';
-      badge.className = 'badge';
-    } else {
-      badge.textContent = 'OFFLINE READY';
-      badge.className = 'badge off';
-    }
-  }
-  updNet();
-  window.addEventListener('online', updNet, false);
-  window.addEventListener('offline', updNet, false);
-
   var lastMsg = '';
   var waitEl = document.getElementById('sm-wait');
   var descEl = document.getElementById('sm-desc');
@@ -340,19 +129,11 @@ if (!isPS4) {
     if (msgText === lastMsg) return;
     lastMsg = msgText;
     if (/Unsupported|not Found|Error/i.test(msgText)) {
-      if (waitEl) {
-        waitEl.textContent = 'ERROR';
-        waitEl.style.color = '#ff8a8a';
-      }
+      if (waitEl) { waitEl.textContent = 'ERROR'; waitEl.style.color = '#ff8a8a'; }
       if (descEl) descEl.textContent = msgText;
-      logLine('[!] ' + msgText, 'warn');
     } else if (/success|done|ready|sent|jailbroken|loaded|exploit/i.test(msgText)) {
-      if (waitEl) {
-        waitEl.textContent = 'DONE ✓';
-        waitEl.style.color = '#8ef58e';
-      }
+      if (waitEl) { waitEl.textContent = 'DONE ✓'; waitEl.style.color = '#8ef58e'; }
       if (descEl) descEl.textContent = 'تم التفعيل بنجاح!';
-      logLine('[+] GoldHEN loaded successfully', 'ok');
     }
   }, 1000);
 })();
