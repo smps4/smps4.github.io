@@ -1,6 +1,9 @@
 ﻿CACHE MANIFEST
-# ps4-jb 9.00-14.05 (rev 49)
+# ps4-jb 9.00-14.05 (rev 50 sm welcome)
 
+../
+../index.html
+../bg.jpg
 ./
 src/main.js?v=ghb19
 index.html
