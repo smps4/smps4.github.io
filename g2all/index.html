@@ -4,33 +4,54 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <title>SM PS4 HOST</title>
-<link rel="stylesheet" href="style.css">
 <style>
   html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    background: #04060a;
-    color: #f0d69a;
-    overflow: hidden;
-    font-family: Tahoma, Arial, sans-serif;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: #04060a !important;
+    background-image: none !important;
+    color: #f0d69a !important;
+    overflow: hidden !important;
+    font-family: Tahoma, Arial, sans-serif !important;
   }
+
+  /* إخفاء أي شعار أو عنصر خاص بـ GamerHack/GoldHEN يجي من السكربتات الأصلية */
   body > h1, body > hr, body > br {
     display: none !important;
   }
+  #msgs {
+    display: none !important;
+  }
+  img[src*="GoldHEN"],
+  img[src*="goldhen"],
+  svg[id*="goldhen"],
+  svg[class*="goldhen"],
+  [id*="goldhen"],
+  [class*="goldhen"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
+  body::before, body::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+  }
+
   #sm-wrap {
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    z-index: 999999;
-    background: #04060a;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 20px;
-    box-sizing: border-box;
+    position: fixed !important;
+    top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
+    z-index: 2147483647 !important;
+    background: #04060a !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 20px !important;
+    box-sizing: border-box !important;
   }
 
   /* الدوائر النيون اللي تدور */
@@ -127,6 +148,7 @@
   .sm-credit {
     position: fixed;
     left: 0; right: 0; bottom: 8px;
+    z-index: 2147483647;
     font-size: 12px;
     color: #b9a36d;
     text-align: center;
