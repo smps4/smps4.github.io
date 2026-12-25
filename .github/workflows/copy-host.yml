@@ -1,0 +1,28 @@
+name: Copy ps4-jb host folder
+
+on:
+  push:
+    paths:
+      - '.github/workflows/copy-host.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  copy-host:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download ps4-jb and copy host folder
+        run: |
+          curl -sL https://github.com/X-F1REBALL-X/ps4-jb/archive/refs/heads/master.zip -o ps4jb.zip
+          unzip -q ps4jb.zip
+          rm -rf host
+          cp -r ps4-jb-master/host ./host
+          git config user.name "smps4-bot"
+          git config user.email "smps4-bot@users.noreply.github.com"
+          git add host
+          git commit -m "Auto-add ps4-jb host folder (9.00 - 14.05)" || echo "No changes"
+          git push
