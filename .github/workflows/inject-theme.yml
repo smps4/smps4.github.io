@@ -1,0 +1,53 @@
+name: Inject SM black theme into host pages
+
+on:
+  push:
+    paths:
+      - '.github/workflows/inject-theme.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  inject-theme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Inject SM black theme into host pages
+        run: |
+          cat > /tmp/inject_theme.py <<'PYEOF'
+          import re
+
+          STYLE = '''<style id="sm-theme-override">
+          html, body { background: #04060a !important; background-image: none !important; color: #f0d69a !important; }
+          body * { background-color: transparent !important; background-image: none !important; box-shadow: none !important; color: #f0d69a !important; border-color: #c9a45d !important; }
+          </style>'''
+
+          for path in ['host/index.html', 'host/1405/index.html']:
+              try:
+                  with open(path, 'r', encoding='utf-8') as f:
+                      content = f.read()
+              except FileNotFoundError:
+                  print('skip ' + path)
+                  continue
+              if 'sm-theme-override' in content:
+                  print('already injected: ' + path)
+                  continue
+              new_content, n = re.subn(r'(<head[^>]*>)', r'\1\n' + STYLE, content, count=1, flags=re.IGNORECASE)
+              if n == 0:
+                  new_content, n = re.subn(r'(<!DOCTYPE[^>]*>)', r'\1\n' + STYLE, content, count=1, flags=re.IGNORECASE)
+              if n == 0:
+                  print('no insertion point in ' + path)
+                  continue
+              with open(path, 'w', encoding='utf-8') as f:
+                  f.write(new_content)
+              print('injected: ' + path)
+          PYEOF
+          python3 /tmp/inject_theme.py
+          git config user.name "smps4-bot"
+          git config user.email "smps4-bot@users.noreply.github.com"
+          git add host/index.html host/1405/index.html || true
+          git commit -m "Auto-inject SM black theme into host pages" || echo "No changes"
+          git push
