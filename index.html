@@ -30,10 +30,19 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#04060a;overflow:
   text-align:center;font-size:22px;font-weight:bold;color:#f0d69a;letter-spacing:1px;text-shadow:0 2px 6px #000;
 }
 
-/* شاشة الانتظار حقنا (SM) تغطي كلشي بالكامل، وiframe مالت الهاك وراها */
+/* iframe الهاك مخفي بالكامل بالخلفية (يشتغل بالرام بس ما يبين) */
+#jb-frame{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  border:0;z-index:1;background:#04060a;
+  opacity:0 !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+}
+
+/* شاشة SM السوداء فوق كلشي */
 #sm-wait{
   position:fixed;top:0;left:0;right:0;bottom:0;
-  z-index:999999;
+  z-index:2147483647;
   background:#04060a;
   display:none;
   flex-direction:column;
@@ -56,12 +65,6 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#04060a;overflow:
 .sm-hint{font-size:13px;color:#b9a36d;margin-top:10px}
 .sm-credit{position:fixed;left:0;right:0;bottom:8px;font-size:12px;color:#b9a36d;text-align:center}
 
-/* الـ iframe مال الهاك مخفي بالكامل تحت شاشة SM */
-#jb-frame{
-  position:fixed;top:0;left:0;width:100%;height:100%;
-  border:0;z-index:1;background:#04060a;
-}
-
 @keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
 @keyframes spinRev{0%{transform:rotate(360deg)}100%{transform:rotate(0deg)}}
 @keyframes slide{0%{transform:translateX(-30%)}100%{transform:translateX(180%)}}
@@ -69,10 +72,8 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#04060a;overflow:
 </head>
 <body>
 
-<!-- iframe الهاك بالخلفية (يشتغل من 9.00 إلى 14.05) -->
 <iframe id="jb-frame" src="about:blank"></iframe>
 
-<!-- شاشة الترحيب مالتنا -->
 <div id="welcome">
   <div id="frame">
     <img id="bg" src="bg.jpg" alt="SM PS4 HOST">
@@ -80,7 +81,6 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#04060a;overflow:
   </div>
 </div>
 
-<!-- شاشة الانتظار مالتنا فوق الـ iframe -->
 <div id="sm-wait">
   <div class="radar">
     <div class="ring1"></div>
@@ -104,13 +104,25 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#04060a;overflow:
   var waitTxt = document.getElementById('sm-wait-txt');
   var frame = document.getElementById('jb-frame');
   var started = false;
-  var tapped = false;
+
+  function blackenFrame(){
+    try{
+      var doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+      if(!doc) return;
+      var st = doc.getElementById('sm-black-style');
+      if(!st){
+        st = doc.createElement('style');
+        st.id = 'sm-black-style';
+        st.textContent = 'html,body{background:#04060a !important;background-image:none !important;color:#f0d69a !important;} body *{background-color:transparent !important;background-image:none !important;color:#f0d69a !important;border-color:#c9a45d !important;box-shadow:none !important;}';
+        (doc.head || doc.documentElement).appendChild(st);
+      }
+    }catch(e){}
+  }
 
   function triggerIframeRetry(){
     try{
       var doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
       if(!doc) return false;
-
       var els = doc.querySelectorAll('button, a, [role="button"], input[type="button"], .btn');
       for(var i=0;i<els.length;i++){
         var t = (els[i].textContent || els[i].value || '') + ' ' + (els[i].id || '') + ' ' + (els[i].className || '');
@@ -127,11 +139,15 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#04060a;overflow:
     return false;
   }
 
+  frame.addEventListener('load', function(){
+    blackenFrame();
+    setTimeout(triggerIframeRetry, 600);
+  }, false);
+
   function startEngine(){
     if(started) return;
     started = true;
 
-    // 1) نشيل صورة الترحيب من الذاكرة حتى ما تصير "مساحة النظام غير كافية"
     try{
       if(bg){
         bg.removeAttribute('src');
@@ -140,40 +156,28 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#04060a;overflow:
       if(welcome) welcome.style.display = 'none';
     }catch(e){}
 
-    // 2) نظهر شاشة SM السوداء
     waitEl.className = 'show';
     waitTxt.innerHTML = 'PLEASE WAIT';
 
-    // 3) نشغل ملفات الهاك بالخلفية (host/index.html)
     frame.src = 'host/index.html';
 
-    // 4) نحاول نضغط Auto Retry تلقائياً بعد التحميل
-    setTimeout(function(){
-      triggerIframeRetry();
-    }, 1600);
-
-    setTimeout(function(){
-      triggerIframeRetry();
-    }, 3200);
+    setTimeout(triggerIframeRetry, 1600);
+    setTimeout(triggerIframeRetry, 3200);
   }
 
-  // دوسة زر ابدأ الآن
-  function onStart(e){
-    if(e && e.preventDefault) e.preventDefault();
-    startEngine();
-  }
-  btn.onclick = onStart;
-  btn.addEventListener('touchend', onStart, false);
+  btn.onclick = function(e){ if(e&&e.preventDefault)e.preventDefault(); startEngine(); };
+  btn.addEventListener('touchend', function(e){ if(e&&e.preventDefault)e.preventDefault(); startEngine(); }, false);
 
-  // إذا احتاج PS4 لمسة يد المستخدم (gesture) للهاك: أي دوسة على شاشة الانتظار تشغل Auto Retry فوراً
-  function onWaitTap(e){
-    if(e && e.preventDefault) e.preventDefault();
-    tapped = true;
+  waitEl.onclick = function(e){
+    if(e&&e.preventDefault)e.preventDefault();
     waitTxt.innerHTML = 'PLEASE WAIT...';
     triggerIframeRetry();
-  }
-  waitEl.onclick = onWaitTap;
-  waitEl.addEventListener('touchend', onWaitTap, false);
+  };
+  waitEl.addEventListener('touchend', function(e){
+    if(e&&e.preventDefault)e.preventDefault();
+    waitTxt.innerHTML = 'PLEASE WAIT...';
+    triggerIframeRetry();
+  }, false);
 })();
 </script>
 </body>
