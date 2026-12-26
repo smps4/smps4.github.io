@@ -8,15 +8,24 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;background:#04060a;overflow:hidden;font-family:Tahoma,Arial,sans-serif;color:#fff}
+
 #stage{position:fixed;top:0;left:0;width:100%;height:100%;background:#04060a;display:flex;align-items:center;justify-content:center}
 #frame{position:relative;width:100vw;height:56.25vw;max-height:100vh;max-width:177.7778vh;background:#04060a;overflow:hidden}
 #bg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:fill;display:block;user-select:none;-webkit-user-drag:none}
 
-/* زر ابدأ الآن بمكانه بالفراغ */
+/* زر ابدأ الآن بالفراغ */
 #start-btn{
-  position:absolute;left:35%;top:63.2%;width:30%;height:8.2%;z-index:10;
-  border:2px solid #e6d2a8;border-radius:12px;background:rgba(7,10,16,.88);
-  cursor:pointer;-webkit-user-select:none;
+  position:absolute;
+  left:35%;
+  top:63.2%;
+  width:30%;
+  height:8.2%;
+  z-index:10;
+  border:2px solid #e6d2a8;
+  border-radius:12px;
+  background:rgba(7,10,16,.88);
+  cursor:pointer;
+  -webkit-user-select:none;
 }
 #start-btn .txt{
   position:absolute;left:0;right:0;top:50%;margin-top:-16px;height:32px;line-height:32px;
@@ -25,35 +34,73 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#04060a;overflow:
 #start-btn:hover{border-color:#fff3d1;background:rgba(22,17,10,.95)}
 #start-btn:active{opacity:.88}
 
-/* قائمة الخيارات الفخمة (تظهر بس عند الضغط على ابدأ الآن) */
-#menu{
-  position:fixed;top:0;left:0;right:0;bottom:0;z-index:500;
-  background:rgba(4,6,10,.94);
-  display:none;align-items:center;justify-content:center;
-  padding:18px;
+/* خانات الأنظمة بنفس المكان، ألوان متناسقة مع الصورة (أسود/ذهبي/زمردي) */
+#fw-grid{
+  position:absolute;
+  left:21%;
+  top:56.2%;
+  width:58%;
+  height:12.2%;
+  z-index:12;
+  display:none;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(3,1fr);
+  gap:1.2%;
+  direction:ltr;
 }
-#menu.show{display:flex}
-.menu-box{
-  width:100%;max-width:420px;
-  background:#070a10;
-  border:1px solid #c9a45d;border-radius:14px;
-  padding:18px 14px;text-align:center;
+#fw-grid.show{display:grid}
+
+.fw-box{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  text-decoration:none;
+  border-radius:10px;
+  font-weight:bold;
+  font-size:clamp(10px,1.15vw,16px);
+  padding:2px 6px;
+  line-height:1.15;
+  border:1.5px solid rgba(230,210,168,.75);
+  background:rgba(7,10,16,.90);
+  color:#e6d2a8;
+  box-shadow:0 3px 10px rgba(0,0,0,.6), inset 0 1px 2px rgba(255,255,255,.15);
+  cursor:pointer;
+  white-space:nowrap;
+  overflow:hidden;
+  opacity:.96;
 }
-.menu-title{font-size:22px;font-weight:bold;color:#f0d69a;margin:0 0 4px}
-.menu-sub{font-size:12px;color:#cfd3dc;margin:0 0 14px}
-.menu-btns{display:flex;flex-direction:column;gap:9px}
-.m-btn{
-  display:block;width:100%;padding:12px 10px;border-radius:9px;
-  text-decoration:none;font-size:16px;font-weight:bold;text-align:center;
-  border:1px solid #c9a45d;background:#111621;color:#f0d69a;cursor:pointer;
+.fw-box:active{transform:scale(.97)}
+
+/* GoldHEN Multi FW: ذهبي ملكي (الأهم) */
+.fw-gold{
+  grid-column:span 2;
+  background:linear-gradient(180deg,#f5e2b3 0%,#c9a45d 55%,#8e6c35 100%);
+  color:#17120a;
+  border-color:#fff3d1;
+  box-shadow:0 0 18px rgba(240,214,154,.45),0 3px 10px rgba(0,0,0,.6),inset 0 1px 2px rgba(255,255,255,.5);
 }
-.m-btn.hot{background:#c9a45d;color:#17120a;border-color:#fff3d1}
-.m-btn.green{background:#179b36;color:#fff;border-color:#5bd67c}
-.m-btn.dark{background:#191b22;color:#ddd;border-color:#555}
-.m-btn:active{transform:scale(.985)}
-.menu-close{
-  margin-top:10px;padding:8px 18px;border-radius:8px;border:1px solid #666;
-  background:#151821;color:#eee;font-size:13px;cursor:pointer;
+
+/* الأنظمة العادية: أسود/ذهبي هادئ */
+.fw-darkgold{
+  background:linear-gradient(180deg,#151a24 0%,#0a0e15 100%);
+  color:#f0d69a;
+  border-color:#c9a45d;
+}
+
+/* Restore: رمادي داكن */
+.fw-grey{
+  background:linear-gradient(180deg,#2a2d36 0%,#14161c 100%);
+  color:#d6d6de;
+  border-color:#777;
+}
+
+/* واتساب: زمردي داكن */
+.fw-emerald{
+  background:linear-gradient(180deg,#1f4d3b 0%,#0d2a20 100%);
+  color:#c8ffd6;
+  border-color:#4fb786;
+  box-shadow:0 3px 10px rgba(0,0,0,.6), inset 0 1px 2px rgba(255,255,255,.15);
 }
 </style>
 </head>
@@ -62,55 +109,48 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#04060a;overflow:
 <div id="stage">
   <div id="frame">
     <img id="bg" src="bg.jpg" alt="SM PS4 HOST">
-    <div id="start-btn" role="button" tabindex="0"><div class="txt" id="btn-txt">ابدأ الآن</div></div>
-  </div>
-</div>
 
-<!-- قائمة الخيارات -->
-<div id="menu">
-  <div class="menu-box">
-    <div class="menu-title">اختر نظام جهازك</div>
-    <div class="menu-sub">SM PS4 HOST — سجاد ومقتدى</div>
-    <div class="menu-btns">
-      <a class="m-btn hot" href="g2all/index.html">🔥 GoldHEN Multi FW (7.00 - 14.02)</a>
-      <a class="m-btn" href="505/index.html">5.05 FW v2.5</a>
-      <a class="m-btn" href="672goldhen/index.html">6.72 FW GoldHEN</a>
-      <a class="m-btn" href="672/index.html">6.72 FW v3.0</a>
-      <a class="m-btn" href="900goldhen/index.html">9.00 FW GoldHEN</a>
-      <a class="m-btn" href="900v3/index.html">9.00 FW v3.0</a>
-      <a class="m-btn dark" href="restore/index.html">Restore Host</a>
-      <a class="m-btn green" href="https://wa.me/9647740259340" target="_blank" rel="noopener">💬 مساعدة واتساب</a>
+    <div id="start-btn" role="button" tabindex="0"><div class="txt" id="btn-txt">ابدأ الآن</div></div>
+
+    <div id="fw-grid">
+      <a class="fw-box fw-gold" href="g2all/index.html">GoldHEN Multi FW (7.00 - 14.02)</a>
+      <a class="fw-box fw-darkgold" href="505/index.html">5.05 FW v2.5</a>
+      <a class="fw-box fw-darkgold" href="672goldhen/index.html">6.72 FW GoldHEN</a>
+      <a class="fw-box fw-darkgold" href="672/index.html">6.72 FW v3.0</a>
+      <a class="fw-box fw-darkgold" href="900goldhen/index.html">9.00 FW GoldHEN</a>
+      <a class="fw-box fw-darkgold" href="900v3/index.html">9.00 FW v3.0</a>
+      <a class="fw-box fw-grey" href="restore/index.html">Restore Host</a>
+      <a class="fw-box fw-emerald" href="https://wa.me/9647740259340" target="_blank" rel="noopener">واتساب مساعدة</a>
     </div>
-    <button class="menu-close" id="close-menu" type="button">إغلاق</button>
   </div>
 </div>
 
 <script>
 (function(){
-  var btn=document.getElementById('start-btn');
-  var txt=document.getElementById('btn-txt');
-  var menu=document.getElementById('menu');
-  var closeBtn=document.getElementById('close-menu');
-  var busy=false;
+  var btn = document.getElementById('start-btn');
+  var grid = document.getElementById('fw-grid');
+  var bg = document.getElementById('bg');
+  var opened = false;
 
-  function openMenu(e){
+  function openBoxes(e){
     if(e && e.preventDefault) e.preventDefault();
-    if(busy) return;
-    busy=true;
-    txt.innerHTML='PLEASE WAIT...';
-    setTimeout(function(){
-      menu.className='show';
-      txt.innerHTML='ابدأ الآن';
-      busy=false;
-    }, 150);
+    if(opened) return;
+    opened = true;
+    btn.style.display = 'none';
+    grid.className = 'show';
   }
 
-  btn.onclick=openMenu;
-  btn.addEventListener('touchend',openMenu,false);
+  btn.onclick = openBoxes;
+  btn.addEventListener('touchend', openBoxes, false);
 
-  closeBtn.onclick=function(){
-    menu.className='';
-  };
+  var links = grid.querySelectorAll('a.fw-box');
+  for(var i=0;i<links.length;i++){
+    links[i].addEventListener('click', function(){
+      try{
+        if(bg){ bg.removeAttribute('src'); if(bg.parentNode) bg.parentNode.removeChild(bg); }
+      }catch(err){}
+    }, false);
+  }
 })();
 </script>
 </body>
