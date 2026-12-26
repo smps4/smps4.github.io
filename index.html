@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" manifest="host/cache.appcache">
+<html lang="ar" dir="rtl" manifest="g2all/wobkot.manifest">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
@@ -8,7 +8,6 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;background:#04060a;overflow:hidden;font-family:Tahoma,Arial,sans-serif;color:#fff}
-
 #welcome{position:fixed;top:0;left:0;width:100%;height:100%;background:#04060a;display:flex;align-items:center;justify-content:center;z-index:100}
 #frame{position:relative;width:100vw;height:56.25vw;max-height:100vh;max-width:177.7778vh;background:#04060a;overflow:hidden}
 #bg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:fill;display:block;user-select:none;-webkit-user-drag:none}
@@ -29,155 +28,49 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#04060a;overflow:
   position:absolute;left:0;right:0;top:50%;margin-top:-16px;height:32px;line-height:32px;
   text-align:center;font-size:22px;font-weight:bold;color:#f0d69a;letter-spacing:1px;text-shadow:0 2px 6px #000;
 }
-
-/* iframe الهاك مخفي بالكامل بالخلفية (يشتغل بالرام بس ما يبين) */
-#jb-frame{
-  position:fixed;top:0;left:0;width:100%;height:100%;
-  border:0;z-index:1;background:#04060a;
-  opacity:0 !important;
-  visibility:hidden !important;
-  pointer-events:none !important;
+#loading{
+  position:fixed;top:0;left:0;right:0;bottom:0;z-index:200;
+  background:#04060a;display:none;align-items:center;justify-content:center;
+  font-size:22px;font-weight:bold;color:#f0d69a;direction:ltr;font-family:"Courier New",monospace;
 }
-
-/* شاشة SM السوداء فوق كلشي */
-#sm-wait{
-  position:fixed;top:0;left:0;right:0;bottom:0;
-  z-index:2147483647;
-  background:#04060a;
-  display:none;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:20px;
-}
-#sm-wait.show{display:flex}
-
-.radar{position:relative;width:120px;height:120px;margin-bottom:14px}
-.ring1{position:absolute;top:0;left:0;width:120px;height:120px;border-radius:50%;border:3px solid rgba(240,214,154,.15);border-top:3px solid #f0d69a;border-right:3px solid #e51b32;box-sizing:border-box;animation:spin 1.5s linear infinite}
-.ring2{position:absolute;top:12px;left:12px;width:96px;height:96px;border-radius:50%;border:2px solid rgba(0,229,255,.15);border-bottom:2px solid #00e5ff;box-sizing:border-box;animation:spinRev 2s linear infinite}
-.core{position:absolute;top:0;left:0;width:120px;height:120px;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:bold;color:#f0d69a;letter-spacing:2px}
-.sm-title{font-size:26px;font-weight:bold;color:#f0d69a;margin:0 0 4px}
-.sm-sub{font-size:14px;color:#cfd3dc;margin:0 0 12px}
-.laser{width:200px;height:4px;background:#10141d;border:1px solid #3b2f1a;border-radius:999px;overflow:hidden;margin-bottom:12px}
-.laser i{display:block;width:45%;height:100%;background:linear-gradient(90deg,#8e6c35,#f0d69a,#e51b32);animation:slide 1.2s ease-in-out infinite alternate}
-.sm-wait-txt{font-size:22px;font-weight:bold;color:#fff;letter-spacing:2px;direction:ltr;font-family:"Courier New",Consolas,monospace}
-.sm-hint{font-size:13px;color:#b9a36d;margin-top:10px}
-.sm-credit{position:fixed;left:0;right:0;bottom:8px;font-size:12px;color:#b9a36d;text-align:center}
-
-@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
-@keyframes spinRev{0%{transform:rotate(360deg)}100%{transform:rotate(0deg)}}
-@keyframes slide{0%{transform:translateX(-30%)}100%{transform:translateX(180%)}}
 </style>
 </head>
 <body>
-
-<iframe id="jb-frame" src="about:blank"></iframe>
-
 <div id="welcome">
   <div id="frame">
     <img id="bg" src="bg.jpg" alt="SM PS4 HOST">
     <div id="start-btn" role="button" tabindex="0"><div class="txt" id="btn-txt">ابدأ الآن</div></div>
   </div>
 </div>
-
-<div id="sm-wait">
-  <div class="radar">
-    <div class="ring1"></div>
-    <div class="ring2"></div>
-    <div class="core">SM</div>
-  </div>
-  <div class="sm-title">SM PS4 HOST</div>
-  <div class="sm-sub">سجاد ومقتدى — GoldHEN 9.00 - 14.05</div>
-  <div class="laser"><i></i></div>
-  <div class="sm-wait-txt" id="sm-wait-txt">PLEASE WAIT</div>
-  <div class="sm-hint">إذا لم يبدأ التفعيل تلقائياً اضغط في أي مكان</div>
-  <div class="sm-credit">المبرمج: مقتدى علي 07740259340 | إشراف: سجاد مهدي 07779866610</div>
-</div>
+<div id="loading">PLEASE WAIT...</div>
 
 <script>
 (function(){
   var btn = document.getElementById('start-btn');
+  var txt = document.getElementById('btn-txt');
   var bg = document.getElementById('bg');
   var welcome = document.getElementById('welcome');
-  var waitEl = document.getElementById('sm-wait');
-  var waitTxt = document.getElementById('sm-wait-txt');
-  var frame = document.getElementById('jb-frame');
-  var started = false;
+  var loading = document.getElementById('loading');
+  var busy = false;
 
-  function blackenFrame(){
+  function go(e){
+    if(e && e.preventDefault) e.preventDefault();
+    if(busy) return;
+    busy = true;
+    txt.innerHTML = 'PLEASE WAIT...';
+    // مسح الصورة من الرام قبل الدخول للمحرك (يمنع خطأ الذاكرة)
     try{
-      var doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
-      if(!doc) return;
-      var st = doc.getElementById('sm-black-style');
-      if(!st){
-        st = doc.createElement('style');
-        st.id = 'sm-black-style';
-        st.textContent = 'html,body{background:#04060a !important;background-image:none !important;color:#f0d69a !important;} body *{background-color:transparent !important;background-image:none !important;color:#f0d69a !important;border-color:#c9a45d !important;box-shadow:none !important;}';
-        (doc.head || doc.documentElement).appendChild(st);
-      }
-    }catch(e){}
-  }
-
-  function triggerIframeRetry(){
-    try{
-      var doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
-      if(!doc) return false;
-      var els = doc.querySelectorAll('button, a, [role="button"], input[type="button"], .btn');
-      for(var i=0;i<els.length;i++){
-        var t = (els[i].textContent || els[i].value || '') + ' ' + (els[i].id || '') + ' ' + (els[i].className || '');
-        if(/auto\s*retry|retry|exploit|start|run|jailbreak|goldhen/i.test(t)){
-          els[i].click();
-          return true;
-        }
-      }
-      if(els.length === 1){
-        els[0].click();
-        return true;
-      }
-    }catch(e){}
-    return false;
-  }
-
-  frame.addEventListener('load', function(){
-    blackenFrame();
-    setTimeout(triggerIframeRetry, 600);
-  }, false);
-
-  function startEngine(){
-    if(started) return;
-    started = true;
-
-    try{
-      if(bg){
-        bg.removeAttribute('src');
-        if(bg.parentNode) bg.parentNode.removeChild(bg);
-      }
+      if(bg){ bg.removeAttribute('src'); if(bg.parentNode) bg.parentNode.removeChild(bg); }
       if(welcome) welcome.style.display = 'none';
-    }catch(e){}
-
-    waitEl.className = 'show';
-    waitTxt.innerHTML = 'PLEASE WAIT';
-
-    frame.src = 'host/index.html';
-
-    setTimeout(triggerIframeRetry, 1600);
-    setTimeout(triggerIframeRetry, 3200);
+      if(loading) loading.style.display = 'flex';
+    }catch(err){}
+    setTimeout(function(){
+      window.location.replace('g2all/index.html');
+    }, 250);
   }
 
-  btn.onclick = function(e){ if(e&&e.preventDefault)e.preventDefault(); startEngine(); };
-  btn.addEventListener('touchend', function(e){ if(e&&e.preventDefault)e.preventDefault(); startEngine(); }, false);
-
-  waitEl.onclick = function(e){
-    if(e&&e.preventDefault)e.preventDefault();
-    waitTxt.innerHTML = 'PLEASE WAIT...';
-    triggerIframeRetry();
-  };
-  waitEl.addEventListener('touchend', function(e){
-    if(e&&e.preventDefault)e.preventDefault();
-    waitTxt.innerHTML = 'PLEASE WAIT...';
-    triggerIframeRetry();
-  }, false);
+  btn.onclick = go;
+  btn.addEventListener('touchend', go, false);
 })();
 </script>
 </body>
