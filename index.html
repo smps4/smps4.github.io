@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" manifest="g2all/wobkot.manifest">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
@@ -7,70 +7,133 @@
 <title>SM PS4 HOST — سجاد ومقتدى</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;width:100%;height:100%;background:#04060a;overflow:hidden;font-family:Tahoma,Arial,sans-serif;color:#fff}
-#welcome{position:fixed;top:0;left:0;width:100%;height:100%;background:#04060a;display:flex;align-items:center;justify-content:center;z-index:100}
-#frame{position:relative;width:100vw;height:56.25vw;max-height:100vh;max-width:177.7778vh;background:#04060a;overflow:hidden}
-#bg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:fill;display:block;user-select:none;-webkit-user-drag:none}
-#start-btn{
-  position:absolute;
-  left:35%;
-  top:63.2%;
-  width:30%;
-  height:8.2%;
-  z-index:10;
-  border:2px solid #e6d2a8;
-  border-radius:12px;
-  background:rgba(7,10,16,.86);
+html,body{
+  margin:0;padding:0;width:100%;min-height:100%;
+  background:#04060a;color:#fff;
+  font-family:Tahoma,Arial,sans-serif;
+}
+#bg{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:#04060a url('bg.jpg') center center / cover no-repeat;
+  z-index:0;
+}
+#shade{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:linear-gradient(90deg,rgba(4,6,10,.92) 0%,rgba(4,6,10,.72) 55%,rgba(4,6,10,.55) 100%);
+  z-index:1;
+}
+#page{
+  position:relative;z-index:2;
+  width:100%;min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:24px 16px 60px;
+  text-align:center;
+}
+h1{
+  margin:0 0 6px;font-size:30px;color:#f0d69a;
+  letter-spacing:1px;text-shadow:0 2px 10px #000;
+}
+.sub{
+  margin:0 0 22px;font-size:15px;color:#d8d8e2;
+  text-shadow:0 2px 8px #000;
+}
+.btns{
+  display:flex;flex-direction:column;gap:12px;
+  width:100%;max-width:420px;
+}
+.btn{
+  display:block;width:100%;
+  padding:15px 18px;border-radius:12px;
+  text-decoration:none;text-align:center;
+  font-size:18px;font-weight:bold;
+  color:#17120a;
+  background:linear-gradient(180deg,#f0d69a 0%,#c9a45d 100%);
+  border:2px solid #fff3d1;
+  box-shadow:0 8px 22px rgba(0,0,0,.55);
   cursor:pointer;
-  -webkit-user-select:none;
 }
-#start-btn .txt{
-  position:absolute;left:0;right:0;top:50%;margin-top:-16px;height:32px;line-height:32px;
-  text-align:center;font-size:22px;font-weight:bold;color:#f0d69a;letter-spacing:1px;text-shadow:0 2px 6px #000;
+.btn:active{transform:scale(.985)}
+.btn.multi{
+  background:linear-gradient(180deg,#ffb52e 0%,#d98b00 100%);
+  border-color:#fff0b3;
 }
-#loading{
-  position:fixed;top:0;left:0;right:0;bottom:0;z-index:200;
-  background:#04060a;display:none;align-items:center;justify-content:center;
-  font-size:22px;font-weight:bold;color:#f0d69a;direction:ltr;font-family:"Courier New",monospace;
+.btn.blue{
+  background:linear-gradient(180deg,#2f7df6 0%,#1853c7 100%);
+  border-color:#bfd8ff;
+  color:#fff;
+}
+.btn.green{
+  background:linear-gradient(180deg,#37d45b 0%,#179b36 100%);
+  border-color:#c8ffd6;
+  color:#062b10;
+}
+.btn.dark{
+  background:linear-gradient(180deg,#232732 0%,#12151d 100%);
+  border-color:#777;
+  color:#f0d69a;
+}
+.note{
+  margin-top:16px;font-size:13px;color:#cfd3dc;
+  max-width:460px;line-height:1.7;
+  text-shadow:0 2px 6px #000;
+}
+#pc-warn{
+  display:none;margin-top:10px;
+  padding:8px 14px;border-radius:8px;
+  background:rgba(229,27,50,.2);
+  border:1px solid #e51b32;
+  color:#ffb3b3;font-size:13px;
+}
+.footer{
+  position:fixed;left:0;right:0;bottom:0;z-index:3;
+  padding:10px 12px;
+  background:rgba(4,6,10,.88);
+  border-top:1px solid rgba(240,214,154,.25);
+  text-align:center;font-size:13px;color:#e6d2a8;
+  line-height:1.6;
 }
 </style>
 </head>
 <body>
-<div id="welcome">
-  <div id="frame">
-    <img id="bg" src="bg.jpg" alt="SM PS4 HOST">
-    <div id="start-btn" role="button" tabindex="0"><div class="txt" id="btn-txt">ابدأ الآن</div></div>
+
+<div id="bg"></div>
+<div id="shade"></div>
+
+<main id="page">
+  <h1>SM PS4 HOST</h1>
+  <div class="sub">سجاد ومقتدى — اختر نظام جهازك لبدء التهكير</div>
+
+  <div class="btns">
+    <a class="btn multi" href="g2all/index.html">🔥 GoldHEN Multi FW (7.00 - 14.02)</a>
+    <a class="btn blue" href="505/index.html">5.05 FW v2.5</a>
+    <a class="btn blue" href="672goldhen/index.html">6.72 FW GoldHEN</a>
+    <a class="btn blue" href="672/index.html">6.72 FW v3.0</a>
+    <a class="btn blue" href="900goldhen/index.html">9.00 FW GoldHEN</a>
+    <a class="btn blue" href="900v3/index.html">9.00 FW v3.0</a>
+    <a class="btn dark" href="restore/index.html">Restore Host</a>
+    <a class="btn green" href="https://wa.me/9647740259340" target="_blank" rel="noopener">💬 إذا تحتاج مساعدة ارسل رسالة واتساب</a>
   </div>
+
+  <div id="pc-warn">⚠️ أنت تتصفح من حاسبة/موبايل — التفعيل يعمل فقط من متصفح PS4.</div>
+
+  <div class="note">
+    اختر النظام المطابق لجهازك. أول مرة سيتم تثبيت التخزين المؤقت تلقائياً، انتظر ظهور DONE ✓ ثم أغلق المتصفح وأعد فتحه.
+  </div>
+</main>
+
+<div class="footer">
+  المبرمج: مقتدى علي — 07740259340 &nbsp;|&nbsp; إشراف: سجاد مهدي — 07779866610
 </div>
-<div id="loading">PLEASE WAIT...</div>
 
 <script>
 (function(){
-  var btn = document.getElementById('start-btn');
-  var txt = document.getElementById('btn-txt');
-  var bg = document.getElementById('bg');
-  var welcome = document.getElementById('welcome');
-  var loading = document.getElementById('loading');
-  var busy = false;
-
-  function go(e){
-    if(e && e.preventDefault) e.preventDefault();
-    if(busy) return;
-    busy = true;
-    txt.innerHTML = 'PLEASE WAIT...';
-    // مسح الصورة من الرام قبل الدخول للمحرك (يمنع خطأ الذاكرة)
-    try{
-      if(bg){ bg.removeAttribute('src'); if(bg.parentNode) bg.parentNode.removeChild(bg); }
-      if(welcome) welcome.style.display = 'none';
-      if(loading) loading.style.display = 'flex';
-    }catch(err){}
-    setTimeout(function(){
-      window.location.replace('g2all/index.html');
-    }, 250);
+  var ua = navigator.userAgent || '';
+  var isPS4 = /PlayStation 4/i.test(ua);
+  if(!isPS4){
+    var w = document.getElementById('pc-warn');
+    if(w) w.style.display = 'block';
   }
-
-  btn.onclick = go;
-  btn.addEventListener('touchend', go, false);
 })();
 </script>
 </body>
