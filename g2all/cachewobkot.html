@@ -4,60 +4,54 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <title>SM PS4 HOST — تثبيت التخزين المؤقت</title>
-<link rel="stylesheet" href="style.css">
 <style>
   html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    background: #05070a;
-    color: #fff;
-    overflow: hidden;
-    font-family: Arial, Tahoma, sans-serif;
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: #05070a; color: #fff;
+    overflow: hidden; font-family: Tahoma, Arial, sans-serif;
   }
-  body > h1, body > hr, body > br {
-    display: none !important;
+  #sm-wrap {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 999999; background: #05070a;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 20px;
   }
-  #sm-cache-ui {
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    z-index: 999999;
-    background: #05070a;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 20px;
-  }
-  #sm-cache-ui h2 {
-    font-size: 28px;
-    margin: 0 0 8px;
-    color: #f0d69a;
-    letter-spacing: 1px;
-  }
-  #sm-cache-ui .sub {
-    font-size: 15px;
-    color: #cccccc;
-    margin-bottom: 18px;
-  }
+  .title { font-size: 28px; font-weight: bold; color: #f0d69a; margin-bottom: 6px; }
+  .sub { font-size: 14px; color: #cfd3dc; margin-bottom: 16px; }
   #msgs {
-    font-size: 22px;
-    font-weight: bold;
-    color: #ffffff;
-    margin: 14px 0;
-    line-height: 1.7;
-    min-height: 60px;
+    font-size: 20px; font-weight: bold; color: #fff;
+    margin: 12px 0; line-height: 1.6; min-height: 64px;
+    max-width: 640px; direction: ltr; font-family: "Courier New", Consolas, monospace;
   }
-  #sm-cache-ui .note {
-    font-size: 14px;
-    color: #bbbbbb;
-    line-height: 1.7;
+  .bar {
+    width: 280px; max-width: 80%; height: 8px;
+    background: #10141d; border: 1px solid #4a3920;
+    border-radius: 999px; overflow: hidden; margin: 0 auto 12px;
+  }
+  .fill {
+    width: 0%; height: 100%;
+    background: linear-gradient(90deg, #8e6c35, #f0d69a, #e51b32);
+    transition: width .25s linear;
+  }
+  .note { font-size: 13px; color: #c2c7d1; }
+  .credit {
+    position: fixed; left: 0; right: 0; bottom: 8px;
+    font-size: 12px; color: #b9a36d; text-align: center;
   }
 </style>
 </head>
 <body>
+
+<h1 id="msgs">جارٍ بدء تثبيت التخزين المؤقت...</h1>
+
+<div id="sm-wrap">
+  <div class="title">SM PS4 HOST</div>
+  <div class="sub">سجاد ومقتدى — GoldHEN 7.00 - 14.02</div>
+  <div class="bar"><div class="fill" id="sm-fill"></div></div>
+  <div class="note">لا تغلق المتصفح ولا تطفئ الإنترنت حتى ظهور DONE ✓</div>
+</div>
+<div class="credit">المبرمج: مقتدى علي 07740259340 | إشراف: سجاد مهدي 07779866610</div>
 
 <script>
 history.replaceState(null, null, 'index.html');
@@ -70,19 +64,24 @@ function DLProgress(e) {
     Percent = Math.round((e.loaded / e.total) * 100);
   }
   if (window.msgs) {
-    window.msgs.innerHTML = "جارٍ تثبيت التخزين المؤقت... " + Percent + "%";
+    window.msgs.innerHTML = "Installing Offline Cache: " + Percent + "%";
   }
+  var f = document.getElementById('sm-fill');
+  if (f) f.style.width = Percent + '%';
 }
 
 function DisplayCacheProgress() {
+  var f = document.getElementById('sm-fill');
+  if (f) f.style.width = '100%';
+
   if (window.msgs) {
-    window.msgs.innerHTML = "DONE ✓ — تم تثبيت التخزين المؤقت بنجاح";
+    window.msgs.innerHTML = "DONE ✓ — Cache Installed Successfully";
     window.msgs.style.color = '#8ef58e';
   }
 
   setTimeout(function() {
     if (window.msgs) {
-      window.msgs.innerHTML = "أغلق متصفح PS4 بالكامل ثم أعد فتحه...";
+      window.msgs.innerHTML = "Now Close And Re-Open Your Browser ...";
       window.msgs.style.color = '#f0d69a';
     }
   }, 1500);
@@ -94,19 +93,10 @@ window.applicationCache.onupdateready = function(e) { DisplayCacheProgress(); };
 window.applicationCache.onnoupdate = function(e) { DisplayCacheProgress(); };
 window.applicationCache.onerror = function(e) {
   if (window.msgs) {
-    window.msgs.innerHTML = "خطأ في تثبيت التخزين المؤقت! امسح بيانات المتصفح وأعد المحاولة...";
+    window.msgs.innerHTML = "Error Installing Cache! - Clear and Re-Open Your Browser ...";
     window.msgs.style.color = '#ff8a8a';
   }
 };
 </script>
-
-<h1 id="msgs">جارٍ بدء تثبيت التخزين المؤقت...</h1>
-
-<div id="sm-cache-ui">
-  <h2>SM PS4 HOST</h2>
-  <div class="sub">سجاد ومقتدى — GoldHEN 9.00 - 14.02</div>
-  <div class="note">لا تغلق المتصفح ولا تطفئ الإنترنت حتى تظهر DONE ✓</div>
-</div>
-
 </body>
 </html>
